@@ -1030,6 +1030,39 @@
       gap: 5px;
     }
 
+    
+    /* Bloque Gemini integrado en la ficha de objeto */
+    .item-ai-box {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.09), rgba(129, 140, 248, 0.09));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .item-ai-box.visible { display: flex; }
+    .item-ai-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .item-ai-status {
+      font-size: 0.78rem;
+      display: none;
+    }
+    .item-ai-status.ok { display: block; color: var(--ok); }
+    .item-ai-status.err { display: block; color: var(--danger); }
+    .field-filled {
+      border-color: var(--ok) !important;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.25);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
     .hidden-input { display: none; }
   </style>
 </head>
@@ -1156,7 +1189,7 @@
     </div>
   </div>
 
-  <!-- Modal: Crear / Editar Objeto (sin cantidades) -->
+  <!-- Modal: Crear / Editar Objeto (sin cantidades, con envío a Gemini al cargar foto) -->
   <div class="modal-backdrop" id="modalItem" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1164,6 +1197,40 @@
         <button class="icon-btn" data-close="modalItem" type="button" aria-label="Cerrar">✕</button>
       </div>
       <div class="modal-body">
+        <div class="field">
+          <label>Foto del objeto</label>
+          <div class="photo-preview-box" id="itemPhotoPreview" style="aspect-ratio:16/9;">Sin foto</div>
+          <div class="photo-btn-row">
+            <button class="btn btn-sm btn-primary" id="btnItemCam" type="button">📷 Cámara</button>
+            <button class="btn btn-sm" id="btnItemGallery" type="button">🖼️ Galería</button>
+            <button class="btn btn-sm btn-danger" id="btnItemClearPhoto" type="button" style="display:none;">Quitar</button>
+          </div>
+          <input class="hidden-input" id="inputItemCam" type="file" accept="image/*" capture="environment">
+          <input class="hidden-input" id="inputItemGallery" type="file" accept="image/*">
+        </div>
+
+        <!-- Opción de enviar a Gemini y autocompletar con JSON (aparece automáticamente al cargar foto) -->
+        <div class="item-ai-box" id="itemGeminiBox">
+          <div class="item-ai-head">
+            <span>✨ Completar ficha con Gemini</span>
+          </div>
+          <div class="photo-btn-row">
+            <button class="btn btn-sm btn-ai" id="btnItemSendGemini" type="button" style="flex:1;">📤 Enviar foto a Gemini</button>
+            <button class="btn btn-sm" id="btnItemCopyPrompt" type="button" title="Copiar prompt">📋 Prompt</button>
+          </div>
+          <div class="field" style="gap:4px;">
+            <label for="itemAiJsonInput">Pega el JSON devuelto por Gemini para rellenar los campos</label>
+            <textarea class="textarea" id="itemAiJsonInput" style="min-height:64px; font-family:ui-monospace,monospace; font-size:0.78rem;" placeholder='{"nombre":"...","categoria":"...","descripcion":"..."}'></textarea>
+          </div>
+          <div class="photo-btn-row">
+            <button class="btn btn-sm btn-primary" id="btnItemAiPaste" type="button" style="flex:1;">📋 Pegar JSON y rellenar</button>
+            <button class="btn btn-sm" id="btnItemAiLoadFile" type="button">📂 .json</button>
+            <button class="btn btn-sm" id="btnItemAiApply" type="button">✨ Aplicar</button>
+            <input class="hidden-input" id="inputItemAiJsonFile" type="file" accept=".json,application/json,text/plain">
+          </div>
+          <div class="item-ai-status" id="itemAiStatus"></div>
+        </div>
+
         <div class="field">
           <label for="itemNameInput">Nombre del objeto</label>
           <input class="input" id="itemNameInput" type="text" placeholder="Ej: Taladro Bosch, Cable HDMI..." maxlength="100">
@@ -1175,17 +1242,6 @@
         <div class="field">
           <label for="itemDescInput">Descripción (se muestra al pulsar largo)</label>
           <textarea class="textarea" id="itemDescInput" placeholder="Color, marca, estado o detalles para identificarlo..."></textarea>
-        </div>
-        <div class="field">
-          <label>Foto del objeto (opcional)</label>
-          <div class="photo-preview-box" id="itemPhotoPreview" style="aspect-ratio:16/8;">Sin foto</div>
-          <div class="photo-btn-row">
-            <button class="btn btn-sm" id="btnItemCam" type="button">📷 Cámara</button>
-            <button class="btn btn-sm" id="btnItemGallery" type="button">🖼️ Galería</button>
-            <button class="btn btn-sm btn-danger" id="btnItemClearPhoto" type="button" style="display:none;">Quitar</button>
-          </div>
-          <input class="hidden-input" id="inputItemCam" type="file" accept="image/*" capture="environment">
-          <input class="hidden-input" id="inputItemGallery" type="file" accept="image/*">
         </div>
       </div>
       <div class="modal-foot">
@@ -1336,7 +1392,7 @@
   <script>
     'use strict';
 
-    const APP_VERSION = '1.1.0';
+    const APP_VERSION = '1.2.0';
     const APP_DATE = '19/12/2026';
     const EXPECTED_CACHE_NAME = 'inventaria-v' + APP_VERSION;
 
@@ -1354,6 +1410,18 @@
       '    "descripcion": "Descripción breve (color, marca, tamaño, estado o uso)"',
       '  }',
       ']',
+      'Responde en español.'
+    ].join('\n');
+
+    
+    const GEMINI_SINGLE_ITEM_PROMPT = [
+      'Analiza esta imagen e identifica el objeto principal que aparece.',
+      'Devuelve ÚNICAMENTE un objeto JSON válido (sin texto adicional antes ni después) con este formato exacto:',
+      '{',
+      '  "nombre": "Nombre corto y claro del objeto",',
+      '  "categoria": "Categoría general (ej: Herramientas, Cables, Ropa, Cocina, Papelería, Otros)",',
+      '  "descripcion": "Descripción breve (color, marca, tamaño, estado o uso)"',
+      '}',
       'Responde en español.'
     ].join('\n');
 
@@ -2054,16 +2122,109 @@
       ]).catch((err) => console.error(err));
     }
 
-    // === FORMULARIO OBJETO (sin cantidades) ===
+    // === FORMULARIO OBJETO (crear/editar con Gemini integrado al cargar foto) ===
+    function setItemAiStatus(msg, type) {
+      const el = document.getElementById('itemAiStatus');
+      if (!el) return;
+      el.className = 'item-ai-status' + (type ? ' ' + type : '');
+      el.textContent = msg || '';
+    }
+
     function updateItemPhotoPreview() {
       const box = document.getElementById('itemPhotoPreview');
       const clearBtn = document.getElementById('btnItemClearPhoto');
+      const aiBox = document.getElementById('itemGeminiBox');
       if (state.tempItemPhoto) {
         box.innerHTML = '<img src="' + state.tempItemPhoto + '" alt="Foto objeto">';
         clearBtn.style.display = 'inline-flex';
+        aiBox.classList.add('visible');
       } else {
         box.textContent = 'Sin foto';
         clearBtn.style.display = 'none';
+        aiBox.classList.remove('visible');
+        setItemAiStatus('', '');
+      }
+    }
+
+    function highlightAutoFilled(el) {
+      if (!el) return;
+      el.classList.add('field-filled');
+      setTimeout(() => el.classList.remove('field-filled'), 1500);
+    }
+
+    function sendItemPhotoToGemini() {
+      if (!state.tempItemPhoto) {
+        showToast('Primero carga una foto del objeto');
+        return;
+      }
+      copyTextFallback(GEMINI_SINGLE_ITEM_PROMPT);
+
+      if (!navigator.share) {
+        setItemAiStatus('Prompt copiado. Envíalo junto a la foto en Gemini y pega aquí el JSON.', 'ok');
+        showToast('Prompt copiado al portapapeles');
+        return;
+      }
+
+      const shareData = {
+        title: 'InventarIA - Identificar objeto',
+        text: GEMINI_SINGLE_ITEM_PROMPT
+      };
+
+      try {
+        const file = dataUrlToFile(state.tempItemPhoto, 'inventaria_objeto.jpg');
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          shareData.files = [file];
+        }
+      } catch (err) {
+        console.warn('No se pudo adjuntar imagen al share:', err);
+      }
+
+      navigator.share(shareData)
+        .then(() => {
+          setItemAiStatus('Enviado. Cuando Gemini devuelva el JSON, pulsa "Pegar JSON y rellenar".', 'ok');
+        })
+        .catch((err) => {
+          if (err && err.name !== 'AbortError') {
+            setItemAiStatus('Prompt copiado al portapapeles como respaldo.', 'ok');
+          }
+        });
+    }
+
+    function applyGeminiJsonToItemFields(rawText) {
+      const text = String(rawText != null ? rawText : document.getElementById('itemAiJsonInput').value).trim();
+      if (!text) {
+        setItemAiStatus('Pega primero el JSON devuelto por Gemini.', 'err');
+        return false;
+      }
+      try {
+        const items = extractJsonFromGeminiText(text);
+        const obj = items[0];
+        if (!obj) throw new Error('No se encontró ningún objeto válido en el JSON.');
+
+        const nameIn = document.getElementById('itemNameInput');
+        const catIn = document.getElementById('itemCatInput');
+        const descIn = document.getElementById('itemDescInput');
+
+        if (obj.name) {
+          nameIn.value = obj.name;
+          highlightAutoFilled(nameIn);
+        }
+        if (obj.category) {
+          catIn.value = obj.category;
+          highlightAutoFilled(catIn);
+        }
+        if (obj.description) {
+          descIn.value = obj.description;
+          highlightAutoFilled(descIn);
+        }
+
+        document.getElementById('itemAiJsonInput').value = '';
+        setItemAiStatus('Campos completados desde Gemini. Revisa y pulsa Guardar.', 'ok');
+        showToast('Campos completados');
+        return true;
+      } catch (err) {
+        setItemAiStatus(err.message || 'JSON no válido.', 'err');
+        return false;
       }
     }
 
@@ -2074,6 +2235,10 @@
       const catIn = document.getElementById('itemCatInput');
       const descIn = document.getElementById('itemDescInput');
       const delBtn = document.getElementById('btnItemDelete');
+      const aiJsonIn = document.getElementById('itemAiJsonInput');
+
+      if (aiJsonIn) aiJsonIn.value = '';
+      setItemAiStatus('', '');
 
       if (itemId) {
         const it = state.items.find((x) => x.id === itemId);
@@ -2094,7 +2259,6 @@
       }
       updateItemPhotoPreview();
       openModal('modalItem');
-      setTimeout(() => nameIn.focus(), 80);
     }
 
     function saveItemFromModal() {
@@ -2819,6 +2983,51 @@
       });
       document.getElementById('btnItemSave').addEventListener('click', saveItemFromModal);
       document.getElementById('btnItemDelete').addEventListener('click', () => deleteItemById(state.editingItemId));
+
+      // Gemini integrado en la ficha de objeto
+      document.getElementById('btnItemSendGemini').addEventListener('click', sendItemPhotoToGemini);
+      document.getElementById('btnItemCopyPrompt').addEventListener('click', () => {
+        copyTextFallback(GEMINI_SINGLE_ITEM_PROMPT).then(() => {
+          setItemAiStatus('Prompt copiado al portapapeles.', 'ok');
+          showToast('Prompt copiado');
+        });
+      });
+      document.getElementById('btnItemAiApply').addEventListener('click', () => applyGeminiJsonToItemFields());
+      document.getElementById('btnItemAiPaste').addEventListener('click', () => {
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+          setItemAiStatus('Pega manualmente el JSON en el cuadro de texto y pulsa Aplicar.', 'err');
+          return;
+        }
+        navigator.clipboard.readText()
+          .then((txt) => {
+            document.getElementById('itemAiJsonInput').value = txt;
+            applyGeminiJsonToItemFields(txt);
+          })
+          .catch(() => setItemAiStatus('Permite el acceso al portapapeles o pega manualmente.', 'err'));
+      });
+      document.getElementById('btnItemAiLoadFile').addEventListener('click', () => {
+        document.getElementById('inputItemAiJsonFile').click();
+      });
+      document.getElementById('inputItemAiJsonFile').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const txt = r.result || '';
+          document.getElementById('itemAiJsonInput').value = txt;
+          applyGeminiJsonToItemFields(txt);
+        };
+        r.readAsText(f);
+      });
+      document.getElementById('itemAiJsonInput').addEventListener('paste', () => {
+        setTimeout(() => {
+          const val = document.getElementById('itemAiJsonInput').value.trim();
+          if (val.includes('{') && val.includes('}')) {
+            applyGeminiJsonToItemFields(val);
+          }
+        }, 40);
+      });
 
       // Modal Gemini
       document.getElementById('tabAiShare').addEventListener('click', () => setGeminiTab('share'));
