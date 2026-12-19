@@ -28,7 +28,7 @@
       --radius: 16px;
       --radius-sm: 10px;
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --header-h: 58px;
+      --header-h: 56px;
       --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -55,14 +55,14 @@
       color: inherit;
     }
 
-    /* Header */
+    /* Header limpio: marca a la izquierda y único botón Menú a la derecha */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
       height: var(--header-h);
       padding: 0 12px;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -87,8 +87,8 @@
     .brand-btn:active { background: rgba(255,255,255,0.06); }
 
     .brand-logo {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
       border-radius: 8px;
     }
@@ -105,41 +105,9 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .net-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-    .net-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
-    .net-pill.offline .net-dot { background: var(--warn); }
-    .net-pill.offline { color: var(--warn); border-color: rgba(250, 204, 21, 0.35); }
-    @media (max-width: 420px) {
-      .net-text { display: none; }
-      .net-pill { padding: 6px; }
-    }
-
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.05);
@@ -153,22 +121,30 @@
     }
     .icon-btn:active { transform: scale(0.94); background: rgba(255,255,255,0.12); }
 
-    .btn-install {
-      display: none;
+    .net-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 34px;
-      padding: 0 11px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b1120;
+      gap: 6px;
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--ok);
     }
-    .btn-install.visible { display: inline-flex; }
+    .net-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    .net-pill.offline .net-dot { background: var(--warn); }
+    .net-pill.offline {
+      color: var(--warn);
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.35);
+    }
 
     /* Breadcrumb / Navigation Bar */
     .nav-strip {
@@ -273,8 +249,8 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--card);
-      margin-bottom: 16px;
-      min-height: 148px;
+      margin-bottom: 14px;
+      min-height: 140px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -290,9 +266,38 @@
     .space-hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(11,17,32,0.18) 0%, rgba(11,17,32,0.88) 100%);
+      background: linear-gradient(180deg, rgba(11,17,32,0.22) 0%, rgba(11,17,32,0.88) 100%);
       pointer-events: none;
     }
+    .space-hero-top-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      display: flex;
+      gap: 6px;
+    }
+    .hero-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .hero-icon-btn:active { transform: scale(0.92); background: rgba(56, 189, 248, 0.35); }
+    .hero-icon-btn.ai {
+      background: linear-gradient(135deg, rgba(250,204,21,0.92), rgba(56,189,248,0.92));
+      color: #0b1120;
+      border: none;
+    }
+
     .space-hero-content {
       position: relative;
       z-index: 2;
@@ -301,47 +306,43 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
     .space-hero-title {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
     }
-    .space-hero-meta {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .space-hero-note {
+      font-size: 0.8rem;
+      color: #cbd5e1;
       margin-top: 2px;
     }
-    .space-hero-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
 
-    /* Section Headers */
+    /* Section Headers (solo cuando hay subespacios y objetos a la vez) */
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: 18px 0 10px;
-      flex-wrap: wrap;
+      margin: 16px 0 10px;
     }
     .section-title {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
     .count-chip {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
@@ -360,6 +361,7 @@
       .mosaic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
+    /* Space Card */
     .space-card {
       position: relative;
       border-radius: var(--radius);
@@ -414,97 +416,158 @@
       font-size: 0.72rem;
       color: #cbd5e1;
       margin-top: 2px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
     }
-    .space-card-edit {
+    .card-corner-btn {
       position: absolute;
       top: 7px;
       right: 7px;
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15, 23, 42, 0.74);
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       z-index: 3;
+      font-size: 1rem;
+      line-height: 1;
     }
-    .space-card-edit:active { transform: scale(0.92); }
+    .card-corner-btn:active { transform: scale(0.92); background: rgba(56,189,248,0.45); }
 
-    /* Objects List */
-    .items-list {
+    /* Add tile inside mosaic */
+    .add-tile {
+      border-radius: var(--radius);
+      border: 1.5px dashed rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.32);
+      aspect-ratio: 4 / 3;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-    .item-row {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      transition: border-color 0.15s;
-    }
-    .item-row:hover { border-color: rgba(56, 189, 248, 0.4); }
-    .item-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 9px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
-    .item-body {
-      flex: 1;
-      min-width: 0;
+    .add-tile:hover { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.08); }
+    .add-tile:active { transform: scale(0.97); }
+
+    /* Object Mosaic Card */
+    .object-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .item-top {
+    .object-card:active { transform: scale(0.97); }
+    .object-card:hover { border-color: rgba(56, 189, 248, 0.55); }
+
+    .object-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .object-card-visual {
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      justify-content: center;
+      padding-bottom: 34px;
+      font-size: 2.4rem;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.16), transparent 65%),
+                  linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
     }
-    .item-name {
+    .object-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,23,42,0.02) 40%, rgba(15,23,42,0.94) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px 10px;
+      gap: 4px;
+    }
+    .object-card-name {
+      font-size: 0.92rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
-      word-break: break-word;
+      color: #fff;
+      line-height: 1.2;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.7);
     }
-    .item-qty {
+    .object-card-cat {
+      align-self: flex-start;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.18);
+      color: var(--accent-3);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Long-press floating tooltip */
+    .lp-tooltip {
+      position: fixed;
+      z-index: 120;
+      max-width: min(320px, calc(100vw - 24px));
+      background: rgba(15, 23, 42, 0.97);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      animation: tipIn 0.15s ease-out;
+    }
+    .lp-tooltip.open { display: flex; }
+    @keyframes tipIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .lp-tooltip-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .lp-tooltip-cat {
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(129, 140, 248, 0.2);
-      color: #c7d2fe;
-    }
-    .item-cat {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(45, 212, 191, 0.15);
       color: var(--accent-3);
     }
-    .item-desc {
-      margin: 4px 0 0;
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      word-break: break-word;
+    .lp-tooltip-desc {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+      white-space: pre-wrap;
     }
-    .item-actions {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
+    .lp-tooltip-hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     /* Buttons */
@@ -512,7 +575,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -547,37 +610,139 @@
       font-size: 0.78rem;
       border-radius: 8px;
     }
+    .btn-menu-item {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 11px 13px;
+      background: rgba(30, 41, 59, 0.75);
+      font-size: 0.9rem;
+    }
+    .btn-menu-item:hover { background: var(--card-hover); }
+
+    /* Move submenu tree inside object menu */
+    .move-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .move-trigger:hover { background: var(--card-hover); }
+    .move-chevron {
+      transition: transform 0.18s ease;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .move-trigger.open .move-chevron { transform: rotate(90deg); color: var(--accent); }
+
+    .move-tree-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 6px 4px 10px;
+      margin-top: 4px;
+      border-left: 2px solid rgba(56, 189, 248, 0.35);
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .move-tree-wrap.open { display: flex; }
+
+    .tree-node {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tree-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tree-toggle {
+      width: 28px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,0.04);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+    }
+    .tree-toggle:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+    .tree-spacer {
+      width: 28px;
+      flex-shrink: 0;
+    }
+    .tree-pick {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tree-pick:hover:not(:disabled) {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .tree-pick:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .tree-pick-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tree-current-tag {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .tree-children {
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      margin-left: 16px;
+      padding-left: 8px;
+      border-left: 1px dashed rgba(148, 163, 184, 0.28);
+    }
+    .tree-children.open { display: flex; }
 
     /* Empty states */
     .empty-box {
       border: 1px dashed rgba(148, 163, 184, 0.3);
       border-radius: var(--radius);
-      padding: 28px 18px;
+      padding: 26px 16px;
       text-align: center;
-      background: rgba(30, 41, 59, 0.35);
-      margin-top: 10px;
+      background: rgba(30, 41, 59, 0.32);
+      margin-top: 8px;
     }
     .empty-box h3 { margin: 8px 0 6px; font-size: 1.05rem; }
     .empty-box p { margin: 0 0 16px; color: var(--text-muted); font-size: 0.88rem; }
     .empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-
-    /* Root stats bar */
-    .stats-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .stats-pill {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
 
     /* Modals */
     .modal-backdrop {
@@ -628,15 +793,18 @@
     }
     .modal-title {
       margin: 0;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .modal-body {
       padding: 16px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .modal-foot {
       padding: 12px 16px;
@@ -660,7 +828,7 @@
       font-weight: 700;
       color: var(--text-muted);
     }
-    .input, .textarea, .select {
+    .input, .textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -670,18 +838,8 @@
       font-size: 0.92rem;
       outline: none;
     }
-    .input:focus, .textarea:focus, .select:focus {
-      border-color: var(--accent);
-    }
-    .textarea {
-      resize: vertical;
-      min-height: 82px;
-    }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .input:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea { resize: vertical; min-height: 82px; }
 
     .photo-preview-box {
       position: relative;
@@ -788,6 +946,14 @@
       color: var(--accent);
       font-weight: 600;
     }
+    .cat-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.15);
+      color: var(--accent-3);
+    }
 
     /* Lightbox */
     .lightbox {
@@ -815,7 +981,7 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(90px);
-      z-index: 110;
+      z-index: 130;
       background: #1e293b;
       color: #f8fafc;
       border: 1px solid rgba(56, 189, 248, 0.45);
@@ -868,7 +1034,7 @@
   </style>
 </head>
 <body>
-  <!-- Cabecera -->
+  <!-- Cabecera minimalista -->
   <header class="app-header">
     <button class="brand-btn" id="btnBrandHelp" type="button" title="Ayuda e información">
       <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
@@ -883,22 +1049,9 @@
       <span class="brand-title">InventarIA</span>
     </button>
 
-    <div class="header-actions">
-      <span class="net-pill" id="netPill" title="Estado de conexión">
-        <span class="net-dot"></span>
-        <span class="net-text" id="netText">Online</span>
-      </span>
-      <button class="btn-install" id="btnInstall" type="button">Instalar</button>
-      <button class="icon-btn" id="btnSearchOpen" type="button" aria-label="Buscar objetos" title="Buscar en toda la casa">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      </button>
-      <button class="icon-btn" id="btnMenuOpen" type="button" aria-label="Copias y opciones" title="Copias de seguridad y opciones">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      </button>
-      <button class="icon-btn" id="btnHelpOpen" type="button" aria-label="Ayuda" title="Ayuda e instrucciones">
-        <strong style="font-size:1rem;">?</strong>
-      </button>
-    </div>
+    <button class="icon-btn" id="btnMenuOpen" type="button" aria-label="Menú principal" title="Menú">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
   </header>
 
   <!-- Barra de migas de pan -->
@@ -912,7 +1065,62 @@
     <div class="view-stage" id="viewStage"></div>
   </main>
 
-  <!-- Modal: Crear / Editar Espacio (Habitación, Armario, Cajón, Caja...) -->
+  <!-- Menú Principal Unificado -->
+  <div class="modal-backdrop" id="modalMenu" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <h2 class="modal-title">Menú</h2>
+          <span class="net-pill" id="netPill">
+            <span class="net-dot"></span>
+            <span id="netText">Online</span>
+          </span>
+        </div>
+        <button class="icon-btn" data-close="modalMenu" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <button class="btn btn-menu-item" id="btnMenuSearch" type="button">🔎 Buscar en toda la casa</button>
+        <button class="btn btn-primary btn-menu-item" id="btnInstall" type="button" style="display:none; color:#0b1120;">📲 Instalar aplicación</button>
+        <hr style="border:none; border-top:1px solid var(--border); width:100%; margin:2px 0;">
+        <button class="btn btn-menu-item" id="btnExportBackup" type="button">⬇️ Exportar copia de seguridad (.json)</button>
+        <button class="btn btn-menu-item" id="btnImportBackup" type="button">⬆️ Importar copia de seguridad (.json)</button>
+        <input class="hidden-input" id="inputImportBackup" type="file" accept=".json,application/json">
+        <button class="btn btn-menu-item" id="btnLoadDemo" type="button">🏠 Cargar casa de ejemplo</button>
+        <button class="btn btn-menu-item" id="btnMenuHelp" type="button">❓ Ayuda y versión</button>
+        <hr style="border:none; border-top:1px solid var(--border); width:100%; margin:2px 0;">
+        <button class="btn btn-danger btn-menu-item" id="btnClearAll" type="button">🗑️ Borrar todo el inventario</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menú Contextual de Objeto (Editar, Mover en menú-submenú desplegable, Eliminar) -->
+  <div class="modal-backdrop" id="modalObjectMenu" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <h2 class="modal-title" id="objMenuTitle">Objeto</h2>
+          <div style="font-size:0.76rem; color:var(--accent-3);" id="objMenuCat"></div>
+        </div>
+        <button class="icon-btn" data-close="modalObjectMenu" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <button class="btn btn-menu-item" id="btnObjMenuEdit" type="button">✎ Editar objeto</button>
+
+        <!-- Menú-submenú desplegable para mover objeto -->
+        <div>
+          <button class="move-trigger" id="btnObjMenuMoveToggle" type="button">
+            <span>📁 Mover a otro espacio</span>
+            <span class="move-chevron">▸</span>
+          </button>
+          <div class="move-tree-wrap" id="objMoveTreeWrap"></div>
+        </div>
+
+        <button class="btn btn-danger btn-menu-item" id="btnObjMenuDelete" type="button">🗑️ Eliminar objeto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Crear / Editar Espacio -->
   <div class="modal-backdrop" id="modalSpace" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -926,7 +1134,7 @@
         </div>
         <div class="field">
           <label for="spaceNotesInput">Nota breve (opcional)</label>
-          <input class="input" id="spaceNotesInput" type="text" placeholder="Ej: Balda superior derecha, cajas de invierno..." maxlength="160">
+          <input class="input" id="spaceNotesInput" type="text" placeholder="Ej: Balda superior derecha..." maxlength="160">
         </div>
         <div class="field">
           <label>Foto del espacio</label>
@@ -948,7 +1156,7 @@
     </div>
   </div>
 
-  <!-- Modal: Crear / Editar Objeto -->
+  <!-- Modal: Crear / Editar Objeto (sin cantidades) -->
   <div class="modal-backdrop" id="modalItem" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -958,25 +1166,15 @@
       <div class="modal-body">
         <div class="field">
           <label for="itemNameInput">Nombre del objeto</label>
-          <input class="input" id="itemNameInput" type="text" placeholder="Ej: Taladro Bosch, Cable HDMI 2m..." maxlength="100">
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="itemQtyInput">Cantidad</label>
-            <input class="input" id="itemQtyInput" type="number" min="1" max="9999" value="1">
-          </div>
-          <div class="field">
-            <label for="itemCatInput">Categoría</label>
-            <input class="input" id="itemCatInput" type="text" placeholder="Ej: Herramientas, Cables..." maxlength="40">
-          </div>
+          <input class="input" id="itemNameInput" type="text" placeholder="Ej: Taladro Bosch, Cable HDMI..." maxlength="100">
         </div>
         <div class="field">
-          <label for="itemDescInput">Descripción</label>
-          <textarea class="textarea" id="itemDescInput" placeholder="Color, marca, estado, detalles para encontrarlo..."></textarea>
+          <label for="itemCatInput">Categoría</label>
+          <input class="input" id="itemCatInput" type="text" placeholder="Ej: Herramientas, Cables, Ropa, Cocina..." maxlength="40">
         </div>
-        <div class="field" id="itemMoveField" style="display:none;">
-          <label for="itemSpaceSelect">Ubicación (mover a otro espacio)</label>
-          <select class="select" id="itemSpaceSelect"></select>
+        <div class="field">
+          <label for="itemDescInput">Descripción (se muestra al pulsar largo)</label>
+          <textarea class="textarea" id="itemDescInput" placeholder="Color, marca, estado o detalles para identificarlo..."></textarea>
         </div>
         <div class="field">
           <label>Foto del objeto (opcional)</label>
@@ -998,7 +1196,7 @@
     </div>
   </div>
 
-  <!-- Modal: Gemini IA (Compartir foto + prompt e Importar JSON) -->
+  <!-- Modal: Gemini IA -->
   <div class="modal-backdrop" id="modalGemini" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1011,10 +1209,9 @@
           <button class="tab-btn" id="tabAiImport" type="button">2. Cargar JSON</button>
         </div>
 
-        <!-- Paso 1: Compartir foto y prompt -->
         <div id="paneAiShare" style="display:flex; flex-direction:column; gap:11px;">
           <div class="field">
-            <label>Foto a analizar (por defecto la de este espacio, o haz una foto del contenido abierto)</label>
+            <label>Foto a analizar</label>
             <div class="photo-preview-box" id="aiPhotoPreview" style="aspect-ratio:16/9;">Sin foto seleccionada</div>
             <div class="photo-btn-row">
               <button class="btn btn-sm btn-primary" id="btnAiCam" type="button">📷 Nueva foto</button>
@@ -1035,19 +1232,18 @@
             <button class="btn" id="btnAiCopyPrompt" type="button">📋 Copiar prompt</button>
           </div>
           <div style="font-size:0.78rem; color:var(--text-muted);">
-            Al compartir se copia también el prompt al portapapeles por si la app de destino solo recoge la imagen. Cuando Gemini te devuelva el JSON, cópialo y pasa a la pestaña <strong>2. Cargar JSON</strong>.
+            Al compartir se copia el prompt al portapapeles como respaldo. Cuando Gemini devuelva el JSON, pégalo en <strong>2. Cargar JSON</strong>.
           </div>
         </div>
 
-        <!-- Paso 2: Pegar o cargar JSON -->
         <div id="paneAiImport" style="display:none; flex-direction:column; gap:11px;">
           <div class="field">
-            <label for="aiJsonInput">Pega aquí la respuesta de Gemini (acepta JSON puro o bloque ```json)</label>
-            <textarea class="textarea" id="aiJsonInput" style="min-height:115px; font-family:ui-monospace,monospace; font-size:0.8rem;" placeholder='[{"nombre":"Destornillador","descripcion":"Estrella mango azul","cantidad":1,"categoria":"Herramientas"}]'></textarea>
+            <label for="aiJsonInput">Pega la respuesta de Gemini (JSON puro o bloque ```json)</label>
+            <textarea class="textarea" id="aiJsonInput" style="min-height:115px; font-family:ui-monospace,monospace; font-size:0.8rem;" placeholder='[{"nombre":"Destornillador","categoria":"Herramientas","descripcion":"Estrella mango azul"}]'></textarea>
           </div>
           <div class="photo-btn-row">
             <button class="btn btn-sm" id="btnAiPaste" type="button">📋 Pegar portapapeles</button>
-            <button class="btn btn-sm" id="btnAiLoadFile" type="button">📂 Cargar archivo .json</button>
+            <button class="btn btn-sm" id="btnAiLoadFile" type="button">📂 Cargar .json</button>
             <button class="btn btn-sm btn-primary" id="btnAiParse" type="button" style="margin-left:auto;">Analizar JSON</button>
             <input class="hidden-input" id="inputAiJsonFile" type="file" accept=".json,application/json,text/plain">
           </div>
@@ -1058,7 +1254,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="font-size:0.86rem;" id="aiPreviewCount">0 objetos detectados</strong>
               <label style="font-size:0.78rem; color:var(--text-muted); display:flex; align-items:center; gap:5px;">
-                <input type="checkbox" id="aiReplaceCheck"> Reemplazar lista actual
+                <input type="checkbox" id="aiReplaceCheck"> Reemplazar actuales
               </label>
             </div>
             <div class="preview-items-list" id="aiPreviewList"></div>
@@ -1080,32 +1276,8 @@
         <button class="icon-btn" data-close="modalSearch" type="button" aria-label="Cerrar">✕</button>
       </div>
       <div class="modal-body">
-        <input class="input" id="globalSearchInput" type="search" placeholder="Busca un objeto, descripción, categoría o espacio...">
+        <input class="input" id="globalSearchInput" type="search" placeholder="Busca un objeto, categoría, descripción o espacio...">
         <div id="globalSearchResults" style="display:flex; flex-direction:column; gap:8px; min-height:120px;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Copias de Seguridad y Opciones -->
-  <div class="modal-backdrop" id="modalMenu" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h2 class="modal-title">Copias de seguridad y datos</h2>
-        <button class="icon-btn" data-close="modalMenu" type="button" aria-label="Cerrar">✕</button>
-      </div>
-      <div class="modal-body">
-        <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">
-          Todos tus espacios, fotos y listas se guardan localmente en tu dispositivo (IndexedDB) y funcionan 100 % sin conexión.
-        </p>
-        <button class="btn btn-primary" id="btnExportBackup" type="button">⬇️ Exportar copia (.json)</button>
-        <button class="btn" id="btnImportBackup" type="button">⬆️ Importar copia (.json)</button>
-        <input class="hidden-input" id="inputImportBackup" type="file" accept=".json,application/json">
-        <hr style="border:none; border-top:1px solid var(--border); width:100%; margin:4px 0;">
-        <button class="btn" id="btnLoadDemo" type="button">🏠 Cargar casa de ejemplo</button>
-        <button class="btn btn-danger" id="btnClearAll" type="button">🗑️ Borrar todo el inventario</button>
-      </div>
-      <div class="modal-foot">
-        <button class="btn" data-close="modalMenu" type="button">Cerrar</button>
       </div>
     </div>
   </div>
@@ -1119,14 +1291,14 @@
       </div>
       <div class="modal-body">
         <p style="margin:0; font-size:0.88rem;">
-          <strong>InventarIA</strong> te permite organizar visualmente todo lo que guardas en tu casa y trastero mediante mosaicos de fotos jerárquicos y listas de objetos.
+          <strong>InventarIA</strong> organiza tu casa y trastero mediante mosaicos visuales con zoom suave y objetos catalogados con ayuda de Gemini.
         </p>
         <ul class="help-list">
-          <li><strong>Mosaico visual y zoom suave:</strong> Añade las habitaciones y el trastero en la pantalla principal. Pulsa cualquiera para entrar con un zoom suave y añadir sub-fotos (armarios, estanterías, cajones, cajas…) sin límite de niveles.</li>
-          <li><strong>Objetos con Gemini IA:</strong> Dentro de cualquier espacio pulsa <em>✨ IA Gemini</em>, comparte la foto + prompt con la app de Gemini y luego pega o carga el archivo <code>.json</code> que te genere para importar todos los objetos con su descripción de golpe.</li>
-          <li><strong>Buscador global (🔎):</strong> Encuentra al instante cualquier objeto y su ruta exacta (ej. <em>Trastero › Estantería › Caja azul</em>).</li>
-          <li><strong>100 % Offline y copias:</strong> Funciona sin internet ni cobertura en el trastero. Usa el botón de copias para exportar o restaurar tu archivo <code>.json</code>.</li>
-          <li><strong>Instalar como app:</strong> Si no aparece el botón <em>Instalar</em> arriba, abre el menú <strong>⋮</strong> de Chrome y pulsa <em>Instalar aplicación</em> o <em>Añadir a pantalla de inicio</em>.</li>
+          <li><strong>Mosaicos y sub-espacios:</strong> Pulsa cualquier habitación para entrar con zoom suave. Usa el icono de carpeta <strong>+</strong> dentro del espacio para añadir sub-espacios (armarios, cajones, cajas…).</li>
+          <li><strong>Mosaico de objetos:</strong> En cada espacio los objetos aparecen en mosaico con su nombre y categoría. <strong>Mantén pulsado</strong> cualquier objeto para ver su descripción completa en un tooltip.</li>
+          <li><strong>Menú de objeto (⋮):</strong> Edita el objeto, elimínalo o usa <strong>Mover a otro espacio</strong> mediante el menú-submenú desplegable.</li>
+          <li><strong>Gemini IA (✨):</strong> Comparte la foto + prompt con Gemini y pega o carga el <code>.json</code> para importar los objetos automáticamente.</li>
+          <li><strong>100 % Offline:</strong> Desde el menú <strong>☰</strong> puedes buscar en toda la casa, exportar/importar copias <code>.json</code> e instalar la app (o desde el menú ⋮ de Chrome → <em>Instalar aplicación</em>).</li>
         </ul>
 
         <div class="help-footer">
@@ -1145,6 +1317,14 @@
     </div>
   </div>
 
+  <!-- Tooltip descriptivo al pulsar largo -->
+  <div class="lp-tooltip" id="lpTooltip" role="tooltip">
+    <div class="lp-tooltip-title" id="lpTipTitle"></div>
+    <div class="lp-tooltip-cat" id="lpTipCat"></div>
+    <div class="lp-tooltip-desc" id="lpTipDesc"></div>
+    <div class="lp-tooltip-hint">Toca para cerrar</div>
+  </div>
+
   <!-- Visor de imagen a pantalla completa -->
   <div class="lightbox" id="lightbox" role="dialog" aria-label="Vista ampliada">
     <img id="lightboxImg" alt="Foto ampliada">
@@ -1156,8 +1336,7 @@
   <script>
     'use strict';
 
-    // === CONSTANTES DE VERSIÓN (coincide con sw.js CACHE_NAME) ===
-    const APP_VERSION = '1.0.0';
+    const APP_VERSION = '1.1.0';
     const APP_DATE = '19/12/2026';
     const EXPECTED_CACHE_NAME = 'inventaria-v' + APP_VERSION;
 
@@ -1171,23 +1350,23 @@
       '[',
       '  {',
       '    "nombre": "Nombre corto y claro del objeto",',
-      '    "descripcion": "Descripción breve (color, marca, tamaño, estado o uso)",',
-      '    "cantidad": 1,',
-      '    "categoria": "Categoría general (ej: Herramientas, Cables, Ropa, Cocina, Papelería, Otros)"',
+      '    "categoria": "Categoría general (ej: Herramientas, Cables, Ropa, Cocina, Papelería, Otros)",',
+      '    "descripcion": "Descripción breve (color, marca, tamaño, estado o uso)"',
       '  }',
       ']',
-      'Agrupa objetos idénticos usando el campo "cantidad". Responde en español.'
+      'Responde en español.'
     ].join('\n');
 
-    // === ESTADO EN MEMORIA (UI siempre síncrona) ===
     const state = {
       db: null,
-      spaces: [],      // { id, parentId, name, notes, photo, createdAt, updatedAt }
-      items: [],       // { id, spaceId, name, description, quantity, category, photo, createdAt, updatedAt }
+      spaces: [],
+      items: [],
       currentSpaceId: null,
-      settings: { sortBy: 'created' },
+      settings: {},
       editingSpaceId: null,
       editingItemId: null,
+      activeMenuItemId: null,
+      expandedMoveNodes: new Set(),
       tempSpacePhoto: null,
       tempItemPhoto: null,
       tempAiPhoto: null,
@@ -1211,16 +1390,32 @@
         .replace(/'/g, '&#39;');
     }
 
+    function categoryEmoji(cat) {
+      const c = String(cat || '').toLowerCase();
+      if (c.includes('herram') || c.includes('brico')) return '🛠️';
+      if (c.includes('cable') || c.includes('electr') || c.includes('tech')) return '🔌';
+      if (c.includes('ropa') || c.includes('calz') || c.includes('textil')) return '👕';
+      if (c.includes('cocin') || c.includes('menaj')) return '🍳';
+      if (c.includes('libro') || c.includes('papel') || c.includes('doc')) return '📚';
+      if (c.includes('deport') || c.includes('camp')) return '⛺';
+      if (c.includes('jugu') || c.includes('jueg')) return '🎲';
+      if (c.includes('limp') || c.includes('hogar')) return '🧴';
+      if (c.includes('músic') || c.includes('music') || c.includes('audio')) return '🎸';
+      if (c.includes('navid') || c.includes('decor')) return '✨';
+      return '📦';
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function openModal(id) {
+      hideLongPressTooltip();
       const m = document.getElementById(id);
       if (m) m.classList.add('open');
     }
@@ -1229,7 +1424,6 @@
       if (m) m.classList.remove('open');
     }
 
-    // Compresión de imágenes cliente (rápida y ligera para IndexedDB)
     function compressImageFile(file, maxDim = 1024, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1255,8 +1449,7 @@
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
             try {
-              const dataUrl = canvas.toDataURL('image/jpeg', quality);
-              resolve(dataUrl);
+              resolve(canvas.toDataURL('image/jpeg', quality));
             } catch (err) {
               reject(err);
             }
@@ -1272,18 +1465,15 @@
       const mimeMatch = parts[0].match(/:(.*?);/);
       const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
       const bin = atob(parts[1]);
-      const len = bin.length;
-      const u8 = new Uint8Array(len);
-      for (let i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+      const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       return new File([u8], filename, { type: mime });
     }
 
-    // === INDEXEDDB (Fuente de verdad local) ===
+    // === INDEXEDDB ===
     function openDB() {
       return new Promise((resolve, reject) => {
-        if (!('indexedDB' in window)) {
-          return reject(new Error('IndexedDB no disponible'));
-        }
+        if (!('indexedDB' in window)) return reject(new Error('IndexedDB no disponible'));
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
@@ -1319,9 +1509,7 @@
           tx.objectStore(storeName).put(record);
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
-        } catch (err) {
-          reject(err);
-        }
+        } catch (err) { reject(err); }
       });
     }
 
@@ -1333,9 +1521,7 @@
           tx.objectStore(storeName).delete(id);
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
-        } catch (err) {
-          reject(err);
-        }
+        } catch (err) { reject(err); }
       });
     }
 
@@ -1352,9 +1538,7 @@
           for (const it of items) iStore.put(it);
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
-        } catch (err) {
-          reject(err);
-        }
+        } catch (err) { reject(err); }
       });
     }
 
@@ -1397,7 +1581,7 @@
         if (allIds.has(it.spaceId)) totalItems += 1;
       }
       const directSubs = state.spaces.filter((s) => s.parentId === spaceId).length;
-      return { directSubs, totalSubs: descIds.length, totalItems };
+      return { directSubs, totalItems };
     }
 
     function getSpacePath(spaceId) {
@@ -1420,6 +1604,7 @@
     // === SMOOTH ZOOM TRANSITION ===
     function navigateToSpace(targetSpaceId, sourceCardEl) {
       if (state.isAnimatingZoom) return;
+      hideLongPressTooltip();
 
       if (sourceCardEl) {
         state.isAnimatingZoom = true;
@@ -1441,17 +1626,15 @@
 
         const stage = document.getElementById('viewStage');
         stage.classList.add('zoom-leaving');
-
-        // Forzar reflow para iniciar animación suave
         void ghost.offsetWidth;
 
         requestAnimationFrame(() => {
           const targetW = Math.min(window.innerWidth, 1080);
           const targetLeft = (window.innerWidth - targetW) / 2;
           ghost.style.left = targetLeft + 'px';
-          ghost.style.top = '58px';
+          ghost.style.top = '56px';
           ghost.style.width = targetW + 'px';
-          ghost.style.height = Math.min(window.innerHeight * 0.42, 320) + 'px';
+          ghost.style.height = Math.min(window.innerHeight * 0.42, 300) + 'px';
           ghost.style.borderRadius = '0px';
           ghost.style.opacity = '0';
         });
@@ -1471,7 +1654,6 @@
           state.isAnimatingZoom = false;
         }, 380);
       } else {
-        // Transición suave de retorno o salto directo
         const stage = document.getElementById('viewStage');
         stage.classList.add('zoom-entering');
         state.currentSpaceId = targetSpaceId;
@@ -1480,6 +1662,44 @@
         requestAnimationFrame(() => stage.classList.remove('zoom-entering'));
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
+    }
+
+    // === TOOLTIP DESCRIPTIVO AL PULSAR LARGO ===
+    let lpTimer = null;
+    let lpStartX = 0;
+    let lpStartY = 0;
+    let lpTriggered = false;
+
+    function showLongPressTooltip(item, anchorRect) {
+      const tip = document.getElementById('lpTooltip');
+      document.getElementById('lpTipTitle').textContent = item.name || 'Objeto';
+      const catEl = document.getElementById('lpTipCat');
+      catEl.textContent = item.category || '';
+      catEl.style.display = item.category ? 'block' : 'none';
+      document.getElementById('lpTipDesc').textContent = item.description
+        ? item.description
+        : 'Sin descripción añadida.';
+
+      tip.classList.add('open');
+      const tipRect = tip.getBoundingClientRect();
+      let left = anchorRect.left + (anchorRect.width / 2) - (tipRect.width / 2);
+      left = Math.max(12, Math.min(left, window.innerWidth - tipRect.width - 12));
+
+      let top = anchorRect.top - tipRect.height - 10;
+      if (top < 64) {
+        top = Math.min(anchorRect.bottom + 10, window.innerHeight - tipRect.height - 14);
+      }
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate(18); } catch (_) {}
+      }
+    }
+
+    function hideLongPressTooltip() {
+      const tip = document.getElementById('lpTooltip');
+      if (tip) tip.classList.remove('open');
     }
 
     // === RENDERIZADO PRINCIPAL ===
@@ -1513,46 +1733,36 @@
       const subParts = [];
       if (stats.directSubs > 0) subParts.push(stats.directSubs + (stats.directSubs === 1 ? ' sitio' : ' sitios'));
       if (stats.totalItems > 0) subParts.push(stats.totalItems + (stats.totalItems === 1 ? ' objeto' : ' objetos'));
-      const subText = subParts.length ? subParts.join(' · ') : 'Vacío';
+      const subText = subParts.join(' · ');
 
       return (
         '<div class="space-card" data-open-space="' + escapeHtml(sp.id) + '">' +
           mediaHtml +
-          '<button class="space-card-edit" data-edit-space="' + escapeHtml(sp.id) + '" type="button" title="Editar espacio" aria-label="Editar ' + escapeHtml(sp.name) + '">✎</button>' +
+          '<button class="card-corner-btn" data-edit-space="' + escapeHtml(sp.id) + '" type="button" title="Editar espacio" aria-label="Editar ' + escapeHtml(sp.name) + '">✎</button>' +
           '<div class="space-card-overlay">' +
             '<div class="space-card-name">' + escapeHtml(sp.name) + '</div>' +
-            '<div class="space-card-sub">' + escapeHtml(subText) + '</div>' +
+            (subText ? '<div class="space-card-sub">' + escapeHtml(subText) + '</div>' : '') +
           '</div>' +
         '</div>'
       );
     }
 
-    function renderItemRow(it) {
-      const thumb = it.photo
-        ? '<img class="item-thumb" src="' + it.photo + '" data-lightbox="1" alt="' + escapeHtml(it.name) + '">'
-        : '';
-      const qtyHtml = (it.quantity && Number(it.quantity) > 1)
-        ? '<span class="item-qty">×' + escapeHtml(it.quantity) + '</span>'
-        : '';
+    function renderObjectCard(it) {
+      const mediaHtml = it.photo
+        ? '<img class="object-card-img" src="' + it.photo + '" alt="' + escapeHtml(it.name) + '" loading="lazy">'
+        : '<div class="object-card-visual">' + categoryEmoji(it.category) + '</div>';
+
       const catHtml = it.category
-        ? '<span class="item-cat">' + escapeHtml(it.category) + '</span>'
-        : '';
-      const descHtml = it.description
-        ? '<p class="item-desc">' + escapeHtml(it.description) + '</p>'
+        ? '<span class="object-card-cat">' + escapeHtml(it.category) + '</span>'
         : '';
 
       return (
-        '<div class="item-row">' +
-          thumb +
-          '<div class="item-body">' +
-            '<div class="item-top">' +
-              '<span class="item-name">' + escapeHtml(it.name) + '</span>' +
-              qtyHtml + catHtml +
-            '</div>' +
-            descHtml +
-          '</div>' +
-          '<div class="item-actions">' +
-            '<button class="icon-btn" style="width:32px;height:32px;" data-edit-item="' + escapeHtml(it.id) + '" type="button" title="Editar objeto">✎</button>' +
+        '<div class="object-card" data-object-card="' + escapeHtml(it.id) + '">' +
+          mediaHtml +
+          '<button class="card-corner-btn" data-object-menu="' + escapeHtml(it.id) + '" type="button" title="Opciones del objeto" aria-label="Menú de ' + escapeHtml(it.name) + '">⋮</button>' +
+          '<div class="object-card-overlay">' +
+            '<div class="object-card-name">' + escapeHtml(it.name) + '</div>' +
+            catHtml +
           '</div>' +
         '</div>'
       );
@@ -1563,7 +1773,6 @@
       const stage = document.getElementById('viewStage');
       const curSpace = state.currentSpaceId ? getSpace(state.currentSpaceId) : null;
 
-      // Si el espacio actual fue borrado, volver a raíz
       if (state.currentSpaceId && !curSpace) {
         state.currentSpaceId = null;
         renderBreadcrumbs();
@@ -1571,36 +1780,35 @@
 
       const subSpaces = getChildSpaces(state.currentSpaceId);
 
-      // === VISTA RAÍZ: MOSAICO DE HABITACIONES Y TRASTERO ===
+      // === VISTA RAÍZ ===
       if (!state.currentSpaceId) {
-        let html =
-          '<div class="stats-bar">' +
-            '<span class="stats-pill">🏠 ' + state.spaces.length + ' espacios · 📦 ' + state.items.length + ' objetos</span>' +
-            '<button class="btn btn-primary btn-sm" id="btnAddRootSpace" type="button">+ Añadir habitación / trastero</button>' +
-          '</div>';
-
         if (subSpaces.length === 0) {
-          html +=
+          stage.innerHTML =
             '<div class="empty-box">' +
               '<div style="font-size:2.4rem;">🏡</div>' +
               '<h3>Tu casa todavía está vacía</h3>' +
-              '<p>Añade fotos de tus habitaciones y del trastero para empezar a crear tu inventario visual con zoom.</p>' +
+              '<p>Añade fotos de tus habitaciones y del trastero para empezar a crear tu inventario visual.</p>' +
               '<div class="empty-actions">' +
-                '<button class="btn btn-primary" id="btnEmptyAddSpace" type="button">+ Primera habitación</button>' +
+                '<button class="btn btn-primary" id="btnEmptyAddSpace" type="button">+ Añadir habitación / trastero</button>' +
                 '<button class="btn" id="btnEmptyLoadDemo" type="button">✨ Cargar ejemplo demo</button>' +
               '</div>' +
             '</div>';
-        } else {
-          html += '<div class="mosaic-grid">' + subSpaces.map(renderSpaceCard).join('') + '</div>';
+          return;
         }
-        stage.innerHTML = html;
+
+        stage.innerHTML =
+          '<div class="mosaic-grid">' +
+            subSpaces.map(renderSpaceCard).join('') +
+            '<button class="add-tile" id="btnAddRootSpace" type="button">' +
+              '<span style="font-size:1.8rem; line-height:1;">+</span>' +
+              '<span>Añadir espacio</span>' +
+            '</button>' +
+          '</div>';
         return;
       }
 
-      // === VISTA DE ESPACIO INTERIOR (SUB-ESPACIOS + LISTA DE OBJETOS) ===
+      // === VISTA DE ESPACIO INTERIOR ===
       const spaceItems = getSpaceItems(curSpace.id);
-      const stats = countStatsForSpace(curSpace.id);
-
       const heroMedia = curSpace.photo
         ? '<img class="space-hero-bg" src="' + curSpace.photo + '" data-lightbox="1" alt="' + escapeHtml(curSpace.name) + '">'
         : '';
@@ -1609,61 +1817,125 @@
         '<section class="space-hero">' +
           heroMedia +
           '<div class="space-hero-scrim"></div>' +
+          '<div class="space-hero-top-actions">' +
+            '<button class="hero-icon-btn" id="btnAddSubSpaceIcon" type="button" title="Añadir sub-espacio" aria-label="Añadir sub-espacio">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>' +
+            '</button>' +
+            '<button class="hero-icon-btn ai" id="btnOpenGeminiHero" type="button" title="Analizar / Cargar JSON con Gemini" aria-label="Gemini IA">✨</button>' +
+            '<button class="hero-icon-btn" id="btnAddItemHero" type="button" title="Añadir objeto" aria-label="Añadir objeto">' +
+              '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+            '</button>' +
+            '<button class="hero-icon-btn" id="btnEditCurrentSpace" type="button" title="Editar espacio" aria-label="Editar espacio">✎</button>' +
+          '</div>' +
           '<div class="space-hero-content">' +
             '<div>' +
               '<h1 class="space-hero-title">' + escapeHtml(curSpace.name) + '</h1>' +
-              '<div class="space-hero-meta">' +
-                (curSpace.notes ? escapeHtml(curSpace.notes) + ' · ' : '') +
-                stats.directSubs + ' sub-espacios · ' + spaceItems.length + ' objetos aquí' +
-              '</div>' +
-            '</div>' +
-            '<div class="space-hero-actions">' +
-              '<button class="btn btn-sm" id="btnEditCurrentSpace" type="button">✎ Editar</button>' +
-              '<button class="btn btn-sm btn-ai" id="btnOpenGeminiHero" type="button">✨ IA Gemini</button>' +
+              (curSpace.notes ? '<div class="space-hero-note">' + escapeHtml(curSpace.notes) + '</div>' : '') +
             '</div>' +
           '</div>' +
         '</section>';
 
-      // Sección 1: Sub-espacios (Armarios, Cajones, Cajas...)
-      html +=
-        '<div class="section-head">' +
-          '<h2 class="section-title">📂 Sitios dentro de ' + escapeHtml(curSpace.name) + ' <span class="count-chip">' + subSpaces.length + '</span></h2>' +
-          '<button class="btn btn-sm btn-primary" id="btnAddSubSpace" type="button">+ Sub-espacio</button>' +
-        '</div>';
-
+      // Si hay subespacios, mosaico de subespacios. Si NO hay ninguno, NO se muestra texto ni nada.
       if (subSpaces.length > 0) {
-        html += '<div class="mosaic-grid">' + subSpaces.map(renderSpaceCard).join('') + '</div>';
-      } else {
-        html +=
-          '<div style="font-size:0.83rem; color:var(--text-muted); padding:6px 2px 10px;">' +
-            '¿Hay armarios, cajones o cajas dentro? Pulsa <strong>+ Sub-espacio</strong> para seguir bajando con fotos.' +
-          '</div>';
+        html += '<div class="mosaic-grid" style="margin-bottom:16px;">' + subSpaces.map(renderSpaceCard).join('') + '</div>';
       }
 
-      // Sección 2: Lista de Objetos
-      html +=
-        '<div class="section-head" style="margin-top:22px;">' +
-          '<h2 class="section-title">📋 Objetos guardados aquí <span class="count-chip">' + spaceItems.length + '</span></h2>' +
-          '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
-            '<button class="btn btn-sm btn-ai" id="btnOpenGeminiList" type="button">✨ Cargar JSON Gemini</button>' +
-            '<button class="btn btn-sm btn-primary" id="btnAddItem" type="button">+ Objeto</button>' +
-          '</div>' +
-        '</div>';
-
-      if (spaceItems.length === 0) {
+      // Mosaico de objetos
+      if (spaceItems.length > 0) {
+        if (subSpaces.length > 0) {
+          html +=
+            '<div class="section-head">' +
+              '<h2 class="section-title">Objetos <span class="count-chip">' + spaceItems.length + '</span></h2>' +
+            '</div>';
+        }
+        html += '<div class="mosaic-grid">' + spaceItems.map(renderObjectCard).join('') + '</div>';
+      } else if (subSpaces.length === 0) {
         html +=
           '<div class="empty-box" style="padding:20px 14px;">' +
-            '<p style="margin-bottom:12px;">Aún no hay objetos en este nivel. Puedes añadirlos a mano o compartir una foto a Gemini y pegar su JSON.</p>' +
             '<div class="empty-actions">' +
-              '<button class="btn btn-sm btn-ai" id="btnEmptyGemini" type="button">✨ Analizar con Gemini</button>' +
-              '<button class="btn btn-sm" id="btnEmptyAddItem" type="button">+ Añadir manual</button>' +
+              '<button class="btn btn-sm btn-ai" id="btnEmptyGemini" type="button">✨ Cargar con Gemini</button>' +
+              '<button class="btn btn-sm btn-primary" id="btnEmptyAddItem" type="button">+ Añadir objeto</button>' +
             '</div>' +
           '</div>';
-      } else {
-        html += '<div class="items-list">' + spaceItems.map(renderItemRow).join('') + '</div>';
       }
 
       stage.innerHTML = html;
+    }
+
+    // === MENÚ CONTEXTUAL DE OBJETO + SUBMENÚ DESPLEGABLE MOVER ===
+    function buildMoveTreeHtml(parentId, currentSpaceId) {
+      const children = getChildSpaces(parentId);
+      if (!children.length) return '';
+
+      return children.map((sp) => {
+        const subChildren = getChildSpaces(sp.id);
+        const hasSubs = subChildren.length > 0;
+        const isExpanded = state.expandedMoveNodes.has(sp.id);
+        const isCurrent = sp.id === currentSpaceId;
+
+        const toggleBtn = hasSubs
+          ? '<button class="tree-toggle" data-tree-toggle="' + escapeHtml(sp.id) + '" type="button" aria-label="Desplegar subespacios">' + (isExpanded ? '▾' : '▸') + '</button>'
+          : '<span class="tree-spacer"></span>';
+
+        const nestedHtml = hasSubs
+          ? '<div class="tree-children' + (isExpanded ? ' open' : '') + '">' + buildMoveTreeHtml(sp.id, currentSpaceId) + '</div>'
+          : '';
+
+        return (
+          '<div class="tree-node">' +
+            '<div class="tree-row">' +
+              toggleBtn +
+              '<button class="tree-pick" data-move-target="' + escapeHtml(sp.id) + '" type="button"' + (isCurrent ? ' disabled' : '') + '>' +
+                '<span class="tree-pick-name">' + escapeHtml(sp.name) + '</span>' +
+                (isCurrent ? '<span class="tree-current-tag">Actual</span>' : '') +
+              '</button>' +
+            '</div>' +
+            nestedHtml +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderMoveTree() {
+      const it = state.items.find((x) => x.id === state.activeMenuItemId);
+      const wrap = document.getElementById('objMoveTreeWrap');
+      if (!it || !wrap) return;
+      wrap.innerHTML = buildMoveTreeHtml(null, it.spaceId) || '<div style="font-size:0.8rem; color:var(--text-muted); padding:6px;">No hay otros espacios creados.</div>';
+    }
+
+    function openObjectMenu(itemId) {
+      const it = state.items.find((x) => x.id === itemId);
+      if (!it) return;
+      state.activeMenuItemId = itemId;
+      state.expandedMoveNodes = new Set();
+
+      document.getElementById('objMenuTitle').textContent = it.name || 'Objeto';
+      const catEl = document.getElementById('objMenuCat');
+      catEl.textContent = it.category || '';
+      catEl.style.display = it.category ? 'block' : 'none';
+
+      document.getElementById('btnObjMenuMoveToggle').classList.remove('open');
+      document.getElementById('objMoveTreeWrap').classList.remove('open');
+      renderMoveTree();
+      openModal('modalObjectMenu');
+    }
+
+    function moveActiveObjectToSpace(targetSpaceId) {
+      const idx = state.items.findIndex((x) => x.id === state.activeMenuItemId);
+      if (idx === -1) return;
+      if (state.items[idx].spaceId === targetSpaceId) return;
+
+      const updated = Object.assign({}, state.items[idx], {
+        spaceId: targetSpaceId,
+        updatedAt: Date.now()
+      });
+      state.items[idx] = updated;
+
+      closeModal('modalObjectMenu');
+      renderView();
+      showToast('Movido a "' + getSpacePathText(targetSpaceId) + '"');
+
+      dbPut('items', updated).catch((err) => console.error(err));
     }
 
     // === FORMULARIO ESPACIO ===
@@ -1738,12 +2010,10 @@
         state.spaces.push(record);
       }
 
-      // UI síncrona primero
       closeModal('modalSpace');
       renderView();
       showToast(state.editingSpaceId ? 'Espacio actualizado' : 'Espacio añadido');
 
-      // Persistencia en segundo plano
       dbPut('spaces', record).catch((err) => {
         console.error(err);
         showToast('Error al guardar en almacenamiento local');
@@ -1778,14 +2048,13 @@
       renderView();
       showToast('Espacio eliminado');
 
-      // Borrado en IndexedDB en segundo plano
       Promise.all([
         ...allSpaceIds.map((sid) => dbDelete('spaces', sid)),
         ...itemsToDelete.map((it) => dbDelete('items', it.id))
       ]).catch((err) => console.error(err));
     }
 
-    // === FORMULARIO OBJETO ===
+    // === FORMULARIO OBJETO (sin cantidades) ===
     function updateItemPhotoPreview() {
       const box = document.getElementById('itemPhotoPreview');
       const clearBtn = document.getElementById('btnItemClearPhoto');
@@ -1802,38 +2071,26 @@
       state.editingItemId = itemId || null;
       const titleEl = document.getElementById('modalItemTitle');
       const nameIn = document.getElementById('itemNameInput');
-      const qtyIn = document.getElementById('itemQtyInput');
       const catIn = document.getElementById('itemCatInput');
       const descIn = document.getElementById('itemDescInput');
       const delBtn = document.getElementById('btnItemDelete');
-      const moveField = document.getElementById('itemMoveField');
-      const spaceSel = document.getElementById('itemSpaceSelect');
 
       if (itemId) {
         const it = state.items.find((x) => x.id === itemId);
         if (!it) return;
         titleEl.textContent = 'Editar objeto';
         nameIn.value = it.name || '';
-        qtyIn.value = it.quantity || 1;
         catIn.value = it.category || '';
         descIn.value = it.description || '';
         state.tempItemPhoto = it.photo || null;
         delBtn.style.display = 'inline-flex';
-
-        // Permitir mover el objeto a cualquier otro espacio
-        moveField.style.display = 'flex';
-        spaceSel.innerHTML = state.spaces
-          .map((s) => '<option value="' + escapeHtml(s.id) + '"' + (s.id === it.spaceId ? ' selected' : '') + '>' + escapeHtml(getSpacePathText(s.id)) + '</option>')
-          .join('');
       } else {
         titleEl.textContent = 'Nuevo objeto';
         nameIn.value = '';
-        qtyIn.value = 1;
         catIn.value = '';
         descIn.value = '';
         state.tempItemPhoto = null;
         delBtn.style.display = 'none';
-        moveField.style.display = 'none';
       }
       updateItemPhotoPreview();
       openModal('modalItem');
@@ -1842,7 +2099,6 @@
 
     function saveItemFromModal() {
       const name = document.getElementById('itemNameInput').value.trim();
-      const quantity = Math.max(1, parseInt(document.getElementById('itemQtyInput').value, 10) || 1);
       const category = document.getElementById('itemCatInput').value.trim();
       const description = document.getElementById('itemDescInput').value.trim();
 
@@ -1856,11 +2112,8 @@
       if (state.editingItemId) {
         const idx = state.items.findIndex((x) => x.id === state.editingItemId);
         if (idx === -1) return;
-        const newSpaceId = document.getElementById('itemSpaceSelect').value || state.items[idx].spaceId;
         record = Object.assign({}, state.items[idx], {
-          spaceId: newSpaceId,
           name,
-          quantity,
           category,
           description,
           photo: state.tempItemPhoto || null,
@@ -1872,7 +2125,6 @@
           id: uid('it'),
           spaceId: state.currentSpaceId,
           name,
-          quantity,
           category,
           description,
           photo: state.tempItemPhoto || null,
@@ -1889,18 +2141,18 @@
       dbPut('items', record).catch((err) => console.error(err));
     }
 
-    function deleteEditingItem() {
-      const id = state.editingItemId;
+    function deleteItemById(id) {
       if (!id) return;
-      if (!confirm('¿Eliminar este objeto de la lista?')) return;
+      if (!confirm('¿Eliminar este objeto del inventario?')) return;
       state.items = state.items.filter((x) => x.id !== id);
       closeModal('modalItem');
+      closeModal('modalObjectMenu');
       renderView();
       showToast('Objeto eliminado');
       dbDelete('items', id).catch((err) => console.error(err));
     }
 
-    // === FLUJO GEMINI IA (COMPARTIR FOTO+PROMPT E IMPORTAR JSON) ===
+    // === FLUJO GEMINI IA ===
     function setGeminiTab(tabName) {
       const isShare = tabName === 'share';
       document.getElementById('tabAiShare').classList.toggle('active', isShare);
@@ -1945,7 +2197,6 @@
     }
 
     function shareToGemini() {
-      // Copiamos el prompt en segundo plano siempre como respaldo
       copyTextFallback(GEMINI_PROMPT);
 
       if (!navigator.share) {
@@ -1967,35 +2218,28 @@
             shareData.files = [file];
           }
         } catch (err) {
-          console.warn('No se pudo preparar el archivo para compartir:', err);
+          console.warn('No se pudo preparar archivo para compartir:', err);
         }
       }
 
       navigator.share(shareData)
-        .then(() => showToast('Compartido. Cuando tengas el JSON, pégalo en el paso 2.'))
+        .then(() => showToast('Compartido. Pega el JSON en el paso 2.'))
         .catch((err) => {
-          if (err && err.name !== 'AbortError') {
-            showToast('Prompt copiado al portapapeles.');
-          }
+          if (err && err.name !== 'AbortError') showToast('Prompt copiado al portapapeles.');
         });
     }
 
-    // Parser tolerante para respuestas JSON de Gemini
     function extractJsonFromGeminiText(rawText) {
       let text = String(rawText || '').trim();
       if (!text) throw new Error('Pega primero el texto JSON generado por Gemini.');
 
-      // Quitar bloques markdown ```json ... ```
       const fenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
-      if (fenceMatch && fenceMatch[1]) {
-        text = fenceMatch[1].trim();
-      }
+      if (fenceMatch && fenceMatch[1]) text = fenceMatch[1].trim();
 
       let parsed = null;
       try {
         parsed = JSON.parse(text);
       } catch (_) {
-        // Intentar extraer desde el primer [ hasta el último ] o { hasta }
         const firstArr = text.indexOf('[');
         const lastArr = text.lastIndexOf(']');
         if (firstArr !== -1 && lastArr > firstArr) {
@@ -2011,43 +2255,31 @@
         }
       }
 
-      // Soportar array directo o envuelto en { objetos: [...] } / { items: [...] }
       let arr = null;
       if (Array.isArray(parsed)) {
         arr = parsed;
       } else if (parsed && typeof parsed === 'object') {
         const candidateKey = Object.keys(parsed).find((k) => Array.isArray(parsed[k]));
-        if (candidateKey) {
-          arr = parsed[candidateKey];
-        } else {
-          arr = [parsed];
-        }
+        arr = candidateKey ? parsed[candidateKey] : [parsed];
       }
 
-      if (!arr || !arr.length) {
-        throw new Error('El JSON no contiene ningún objeto.');
-      }
+      if (!arr || !arr.length) throw new Error('El JSON no contiene ningún objeto.');
 
       const normalized = [];
       for (const entry of arr) {
         if (typeof entry === 'string') {
           const trimmed = entry.trim();
-          if (trimmed) normalized.push({ name: trimmed, description: '', quantity: 1, category: '' });
+          if (trimmed) normalized.push({ name: trimmed, category: '', description: '' });
           continue;
         }
         if (!entry || typeof entry !== 'object') continue;
         const name = String(entry.nombre || entry.name || entry.objeto || entry.item || entry.titulo || '').trim();
-        const description = String(entry.descripcion || entry.description || entry.detalle || entry.detalles || entry.notes || '').trim();
-        const quantity = Math.max(1, parseInt(entry.cantidad || entry.quantity || entry.qty || 1, 10) || 1);
         const category = String(entry.categoria || entry.category || entry.tipo || '').trim();
-        if (name) {
-          normalized.push({ name, description, quantity, category });
-        }
+        const description = String(entry.descripcion || entry.description || entry.detalle || entry.detalles || entry.notes || '').trim();
+        if (name) normalized.push({ name, category, description });
       }
 
-      if (!normalized.length) {
-        throw new Error('No se encontraron objetos con campo "nombre" o "name".');
-      }
+      if (!normalized.length) throw new Error('No se encontraron objetos con campo "nombre" o "name".');
       return normalized;
     }
 
@@ -2069,8 +2301,7 @@
             '<input type="checkbox" data-ai-idx="' + idx + '" checked>' +
             '<div>' +
               '<strong>' + escapeHtml(it.name) + '</strong>' +
-              (it.quantity > 1 ? ' <span class="item-qty">×' + it.quantity + '</span>' : '') +
-              (it.category ? ' <span class="item-cat">' + escapeHtml(it.category) + '</span>' : '') +
+              (it.category ? ' <span class="cat-pill">' + escapeHtml(it.category) + '</span>' : '') +
               (it.description ? '<div style="color:var(--text-muted); margin-top:2px;">' + escapeHtml(it.description) + '</div>' : '') +
             '</div>' +
           '</label>'
@@ -2111,9 +2342,8 @@
         id: uid('it') + i,
         spaceId: state.currentSpaceId,
         name: it.name,
-        description: it.description,
-        quantity: it.quantity,
         category: it.category,
+        description: it.description,
         photo: null,
         createdAt: now + i,
         updatedAt: now + i
@@ -2136,7 +2366,7 @@
       const q = String(query || '').trim().toLowerCase();
 
       if (!q) {
-        resEl.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem; padding:8px 2px;">Escribe el nombre de un objeto, categoría o espacio para localizarlo al instante.</div>';
+        resEl.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem; padding:8px 2px;">Escribe el nombre de un objeto, categoría o espacio para localizarlo.</div>';
         return;
       }
 
@@ -2161,9 +2391,8 @@
         html +=
           '<div class="search-result" data-jump-space="' + escapeHtml(it.spaceId) + '">' +
             '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
-              '<strong>📦 ' + escapeHtml(it.name) + '</strong>' +
-              (it.quantity > 1 ? '<span class="item-qty">×' + it.quantity + '</span>' : '') +
-              (it.category ? '<span class="item-cat">' + escapeHtml(it.category) + '</span>' : '') +
+              '<strong>' + categoryEmoji(it.category) + ' ' + escapeHtml(it.name) + '</strong>' +
+              (it.category ? '<span class="cat-pill">' + escapeHtml(it.category) + '</span>' : '') +
             '</div>' +
             (it.description ? '<div style="font-size:0.8rem; color:var(--text-muted);">' + escapeHtml(it.description) + '</div>' : '') +
             '<div class="search-path">📍 ' + escapeHtml(getSpacePathText(it.spaceId)) + '</div>' +
@@ -2182,7 +2411,7 @@
       resEl.innerHTML = html;
     }
 
-    // === COPIAS DE SEGURIDAD (.json) ===
+    // === COPIAS DE SEGURIDAD ===
     function exportBackup() {
       const payload = {
         app: 'InventarIA',
@@ -2194,9 +2423,8 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const d = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = 'InventarIA-copia-' + d + '.json';
+      a.download = 'InventarIA-copia-' + new Date().toISOString().slice(0, 10) + '.json';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2211,7 +2439,7 @@
         try {
           const data = JSON.parse(reader.result);
           if (!data || !Array.isArray(data.spaces) || !Array.isArray(data.items)) {
-            throw new Error('El archivo no tiene el formato válido de copia de InventarIA.');
+            throw new Error('El archivo no tiene formato válido de copia de InventarIA.');
           }
           const ok = confirm(
             'Se han encontrado ' + data.spaces.length + ' espacios y ' + data.items.length + ' objetos.\n' +
@@ -2224,7 +2452,7 @@
           state.currentSpaceId = null;
           closeModal('modalMenu');
           renderView();
-          showToast('Copia restaurada correctamente');
+          showToast('Copia restaurada');
 
           dbReplaceAll(state.spaces, state.items).catch((err) => {
             console.error(err);
@@ -2237,7 +2465,7 @@
       reader.readAsText(file);
     }
 
-    // === CASA DE EJEMPLO (para probar el zoom suavemente al instante) ===
+    // === CASA DE EJEMPLO ===
     function makeDemoSvgDataUrl(title, emoji, c1, c2) {
       const svg =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">' +
@@ -2277,10 +2505,10 @@
       ];
 
       const demoItems = [
-        { id: uid('it') + '1', spaceId: idCajaHerr, name: 'Taladro inalámbrico', description: 'Maletín verde con 2 baterías y cargador', quantity: 1, category: 'Herramientas', photo: null, createdAt: now, updatedAt: now },
-        { id: uid('it') + '2', spaceId: idCajaHerr, name: 'Juego llaves Allen', description: 'Métricas de 1.5mm a 10mm', quantity: 1, category: 'Herramientas', photo: null, createdAt: now + 1, updatedAt: now + 1 },
-        { id: uid('it') + '3', spaceId: idCajaHerr, name: 'Cinta aislante negra', description: 'Rollos sin abrir', quantity: 2, category: 'Electricidad', photo: null, createdAt: now + 2, updatedAt: now + 2 },
-        { id: uid('it') + '4', spaceId: idMuebleTv, name: 'Cable HDMI 2.1', description: '2 metros trenzado negro', quantity: 2, category: 'Cables', photo: null, createdAt: now + 3, updatedAt: now + 3 }
+        { id: uid('it') + '1', spaceId: idCajaHerr, name: 'Taladro inalámbrico', category: 'Herramientas', description: 'Maletín verde con baterías y cargador rápido', photo: null, createdAt: now, updatedAt: now },
+        { id: uid('it') + '2', spaceId: idCajaHerr, name: 'Juego llaves Allen', category: 'Herramientas', description: 'Métricas de 1.5mm a 10mm en soporte naranja', photo: null, createdAt: now + 1, updatedAt: now + 1 },
+        { id: uid('it') + '3', spaceId: idCajaHerr, name: 'Cinta aislante negra', category: 'Electricidad', description: 'Rollos nuevos sin abrir', photo: null, createdAt: now + 2, updatedAt: now + 2 },
+        { id: uid('it') + '4', spaceId: idMuebleTv, name: 'Cable HDMI 2.1', category: 'Cables', description: '2 metros trenzado negro para 4K/120Hz', photo: null, createdAt: now + 3, updatedAt: now + 3 }
       ];
 
       state.spaces.push(...demoSpaces);
@@ -2288,7 +2516,7 @@
       state.currentSpaceId = null;
       closeModal('modalMenu');
       renderView();
-      showToast('Casa de ejemplo cargada. ¡Pulsa Trastero para probar el zoom!');
+      showToast('Casa de ejemplo cargada');
 
       Promise.all([
         ...demoSpaces.map((s) => dbPut('spaces', s)),
@@ -2296,7 +2524,7 @@
       ]).catch((err) => console.error(err));
     }
 
-    // === AYUDA, VERSIÓN Y SERVICE WORKER ===
+    // === AYUDA Y SERVICE WORKER ===
     function refreshHelpSwInfo() {
       document.getElementById('helpVersionText').textContent = APP_VERSION;
       document.getElementById('helpDateText').textContent = APP_DATE;
@@ -2336,38 +2564,41 @@
       txt.textContent = online ? 'Online' : 'Offline';
     }
 
-    // === EVENTOS GLOBALES ===
+    // === EVENTOS ===
     function bindEvents() {
-      // Cabecera
       document.getElementById('btnBrandHelp').addEventListener('click', () => {
         refreshHelpSwInfo();
         openModal('modalHelp');
       });
-      document.getElementById('btnHelpOpen').addEventListener('click', () => {
-        refreshHelpSwInfo();
-        openModal('modalHelp');
+      document.getElementById('btnMenuOpen').addEventListener('click', () => {
+        updateNetworkBadge();
+        openModal('modalMenu');
       });
-      document.getElementById('btnMenuOpen').addEventListener('click', () => openModal('modalMenu'));
-      document.getElementById('btnSearchOpen').addEventListener('click', () => {
+
+      document.getElementById('btnMenuSearch').addEventListener('click', () => {
+        closeModal('modalMenu');
         const inp = document.getElementById('globalSearchInput');
         inp.value = '';
         renderGlobalSearch('');
         openModal('modalSearch');
         setTimeout(() => inp.focus(), 80);
       });
-
-      // Instalar PWA
+      document.getElementById('btnMenuHelp').addEventListener('click', () => {
+        closeModal('modalMenu');
+        refreshHelpSwInfo();
+        openModal('modalHelp');
+      });
       document.getElementById('btnInstall').addEventListener('click', () => {
         const promptEvt = state.deferredInstallPrompt;
         if (!promptEvt) return;
         promptEvt.prompt();
         promptEvt.userChoice.catch(() => {}).finally(() => {
           state.deferredInstallPrompt = null;
-          document.getElementById('btnInstall').classList.remove('visible');
+          document.getElementById('btnInstall').style.display = 'none';
+          closeModal('modalMenu');
         });
       });
 
-      // Cerrar modales
       document.querySelectorAll('[data-close]').forEach((btn) => {
         btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
       });
@@ -2377,12 +2608,18 @@
         });
       });
 
-      // Lightbox
       document.getElementById('lightbox').addEventListener('click', () => {
         document.getElementById('lightbox').classList.remove('open');
       });
+      document.getElementById('lpTooltip').addEventListener('click', hideLongPressTooltip);
+      window.addEventListener('scroll', hideLongPressTooltip, { passive: true });
+      document.addEventListener('pointerdown', (e) => {
+        const tip = document.getElementById('lpTooltip');
+        if (tip.classList.contains('open') && !tip.contains(e.target)) {
+          hideLongPressTooltip();
+        }
+      });
 
-      // Navegación atrás y breadcrumbs
       document.getElementById('btnGoBack').addEventListener('click', () => {
         const cur = getSpace(state.currentSpaceId);
         navigateToSpace(cur ? (cur.parentId || null) : null, null);
@@ -2395,9 +2632,52 @@
         navigateToSpace(targetId, null);
       });
 
-      // Delegación en el escenario principal
-      document.getElementById('viewStage').addEventListener('click', (e) => {
-        // Lightbox
+      // Long-press en tarjetas de objeto (tooltip descriptivo)
+      const stageEl = document.getElementById('viewStage');
+      stageEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-object-menu]')) return;
+        const card = e.target.closest('[data-object-card]');
+        if (!card) return;
+        const itemId = card.getAttribute('data-object-card');
+        const it = state.items.find((x) => x.id === itemId);
+        if (!it) return;
+
+        lpTriggered = false;
+        lpStartX = e.clientX;
+        lpStartY = e.clientY;
+        clearTimeout(lpTimer);
+        lpTimer = setTimeout(() => {
+          lpTriggered = true;
+          showLongPressTooltip(it, card.getBoundingClientRect());
+        }, 420);
+      });
+
+      stageEl.addEventListener('pointermove', (e) => {
+        if (!lpTimer) return;
+        if (Math.hypot(e.clientX - lpStartX, e.clientY - lpStartY) > 10) {
+          clearTimeout(lpTimer);
+          lpTimer = null;
+        }
+      });
+
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach((evt) => {
+        stageEl.addEventListener(evt, () => {
+          clearTimeout(lpTimer);
+          lpTimer = null;
+        });
+      });
+
+      stageEl.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('[data-object-card]')) e.preventDefault();
+      });
+
+      // Delegación de clics en el escenario principal
+      stageEl.addEventListener('click', (e) => {
+        if (lpTriggered) {
+          lpTriggered = false;
+          return;
+        }
+
         const lbImg = e.target.closest('[data-lightbox]');
         if (lbImg && lbImg.src) {
           document.getElementById('lightboxImg').src = lbImg.src;
@@ -2405,7 +2685,25 @@
           return;
         }
 
-        // Editar espacio desde botón lápiz en tarjeta
+        const objMenuBtn = e.target.closest('[data-object-menu]');
+        if (objMenuBtn) {
+          e.stopPropagation();
+          openObjectMenu(objMenuBtn.getAttribute('data-object-menu'));
+          return;
+        }
+
+        const objCard = e.target.closest('[data-object-card]');
+        if (objCard) {
+          const it = state.items.find((x) => x.id === objCard.getAttribute('data-object-card'));
+          if (it && it.photo) {
+            document.getElementById('lightboxImg').src = it.photo;
+            document.getElementById('lightbox').classList.add('open');
+          } else if (it) {
+            showLongPressTooltip(it, objCard.getBoundingClientRect());
+          }
+          return;
+        }
+
         const editSpaceBtn = e.target.closest('[data-edit-space]');
         if (editSpaceBtn) {
           e.stopPropagation();
@@ -2413,27 +2711,18 @@
           return;
         }
 
-        // Entrar en espacio con Smooth Zoom
         const openSpaceCard = e.target.closest('[data-open-space]');
         if (openSpaceCard) {
           navigateToSpace(openSpaceCard.getAttribute('data-open-space'), openSpaceCard);
           return;
         }
 
-        // Editar objeto
-        const editItemBtn = e.target.closest('[data-edit-item]');
-        if (editItemBtn) {
-          openItemModal(editItemBtn.getAttribute('data-edit-item'));
-          return;
-        }
-
-        // Botones de acción en vistas
         const btn = e.target.closest('button');
         if (!btn) return;
         switch (btn.id) {
           case 'btnAddRootSpace':
           case 'btnEmptyAddSpace':
-          case 'btnAddSubSpace':
+          case 'btnAddSubSpaceIcon':
             openSpaceModal(null);
             break;
           case 'btnEmptyLoadDemo':
@@ -2442,7 +2731,7 @@
           case 'btnEditCurrentSpace':
             openSpaceModal(state.currentSpaceId);
             break;
-          case 'btnAddItem':
+          case 'btnAddItemHero':
           case 'btnEmptyAddItem':
             openItemModal(null);
             break;
@@ -2450,13 +2739,46 @@
           case 'btnEmptyGemini':
             openGeminiModal('share');
             break;
-          case 'btnOpenGeminiList':
-            openGeminiModal('import');
-            break;
         }
       });
 
-      // Modal Espacio: fotos y guardado
+      // Eventos del menú contextual de objeto
+      document.getElementById('btnObjMenuEdit').addEventListener('click', () => {
+        const id = state.activeMenuItemId;
+        closeModal('modalObjectMenu');
+        openItemModal(id);
+      });
+      document.getElementById('btnObjMenuDelete').addEventListener('click', () => {
+        deleteItemById(state.activeMenuItemId);
+      });
+      document.getElementById('btnObjMenuMoveToggle').addEventListener('click', () => {
+        const trig = document.getElementById('btnObjMenuMoveToggle');
+        const wrap = document.getElementById('objMoveTreeWrap');
+        const opening = !wrap.classList.contains('open');
+        trig.classList.toggle('open', opening);
+        wrap.classList.toggle('open', opening);
+        if (opening) renderMoveTree();
+      });
+      document.getElementById('objMoveTreeWrap').addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-tree-toggle]');
+        if (toggleBtn) {
+          e.stopPropagation();
+          const sid = toggleBtn.getAttribute('data-tree-toggle');
+          if (state.expandedMoveNodes.has(sid)) {
+            state.expandedMoveNodes.delete(sid);
+          } else {
+            state.expandedMoveNodes.add(sid);
+          }
+          renderMoveTree();
+          return;
+        }
+        const pickBtn = e.target.closest('[data-move-target]');
+        if (pickBtn && !pickBtn.disabled) {
+          moveActiveObjectToSpace(pickBtn.getAttribute('data-move-target'));
+        }
+      });
+
+      // Modal Espacio
       document.getElementById('btnSpaceCam').addEventListener('click', () => document.getElementById('inputSpaceCam').click());
       document.getElementById('btnSpaceGallery').addEventListener('click', () => document.getElementById('inputSpaceGallery').click());
       document.getElementById('btnSpaceClearPhoto').addEventListener('click', () => {
@@ -2477,7 +2799,7 @@
       document.getElementById('btnSpaceSave').addEventListener('click', saveSpaceFromModal);
       document.getElementById('btnSpaceDelete').addEventListener('click', deleteEditingSpace);
 
-      // Modal Objeto: fotos y guardado
+      // Modal Objeto
       document.getElementById('btnItemCam').addEventListener('click', () => document.getElementById('inputItemCam').click());
       document.getElementById('btnItemGallery').addEventListener('click', () => document.getElementById('inputItemGallery').click());
       document.getElementById('btnItemClearPhoto').addEventListener('click', () => {
@@ -2496,7 +2818,7 @@
         });
       });
       document.getElementById('btnItemSave').addEventListener('click', saveItemFromModal);
-      document.getElementById('btnItemDelete').addEventListener('click', deleteEditingItem);
+      document.getElementById('btnItemDelete').addEventListener('click', () => deleteItemById(state.editingItemId));
 
       // Modal Gemini
       document.getElementById('tabAiShare').addEventListener('click', () => setGeminiTab('share'));
@@ -2559,9 +2881,8 @@
       document.getElementById('globalSearchResults').addEventListener('click', (e) => {
         const row = e.target.closest('[data-jump-space]');
         if (!row) return;
-        const sid = row.getAttribute('data-jump-space');
         closeModal('modalSearch');
-        navigateToSpace(sid, null);
+        navigateToSpace(row.getAttribute('data-jump-space'), null);
       });
 
       // Copias y opciones
@@ -2584,7 +2905,7 @@
         dbReplaceAll([], []).catch((err) => console.error(err));
       });
 
-      // Buscar actualización de SW
+      // Buscar actualización SW
       document.getElementById('btnCheckUpdate').addEventListener('click', () => {
         if (!state.swRegistration) {
           showToast('Service Worker aún no registrado');
@@ -2598,22 +2919,20 @@
           .catch(() => showToast('Sin conexión para comprobar actualizaciones'));
       });
 
-      // Red Online/Offline
       window.addEventListener('online', updateNetworkBadge);
       window.addEventListener('offline', updateNetworkBadge);
 
-      // Instalación PWA
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         state.deferredInstallPrompt = e;
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
         if (!isStandalone) {
-          document.getElementById('btnInstall').classList.add('visible');
+          document.getElementById('btnInstall').style.display = 'inline-flex';
         }
       });
       window.addEventListener('appinstalled', () => {
         state.deferredInstallPrompt = null;
-        document.getElementById('btnInstall').classList.remove('visible');
+        document.getElementById('btnInstall').style.display = 'none';
         showToast('InventarIA instalada');
       });
     }
@@ -2622,12 +2941,10 @@
     async function bootApp() {
       bindEvents();
 
-      // Persistencia de almacenamiento (sin bloquear)
       if (navigator.storage && navigator.storage.persist) {
         navigator.storage.persist().catch(() => {});
       }
 
-      // (1) Abrir almacenamiento local
       try {
         state.db = await openDB();
         const [spaces, items] = await Promise.all([dbGetAll('spaces'), dbGetAll('items')]);
@@ -2637,22 +2954,17 @@
         console.error('Error abriendo IndexedDB:', err);
       }
 
-      // (2) Leer ajustes locales
       try {
         const raw = localStorage.getItem(SETTINGS_KEY);
         if (raw) state.settings = Object.assign(state.settings, JSON.parse(raw));
       } catch (_) {}
 
-      // (3) Pintar datos locales inmediatamente
       renderView();
-
-      // (4) Estado de red
       updateNetworkBadge();
 
-      // Ocultar botón instalar si ya está en standalone
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       if (isStandalone) {
-        document.getElementById('btnInstall').classList.remove('visible');
+        document.getElementById('btnInstall').style.display = 'none';
       }
     }
 
@@ -2662,7 +2974,6 @@
       bootApp();
     }
 
-    // Registro del Service Worker en load
     window.addEventListener('load', () => {
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js')
