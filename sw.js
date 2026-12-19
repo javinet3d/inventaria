@@ -1,4 +1,4 @@
-const CACHE_NAME = 'inventaria-v1.2.0';
+const CACHE_NAME = 'inventaria-v1.3.0';
 const REQUIRED_ASSETS = ['./index.html', './manifest.json'];
 const OPTIONAL_ASSETS = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 

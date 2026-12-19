@@ -931,20 +931,68 @@
 
     /* Search results */
     .search-result {
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10px 11px;
+      border-radius: 12px;
       background: var(--card);
       border: 1px solid var(--border);
       cursor: pointer;
       display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: border-color 0.15s;
+    }
+    .search-result:hover { border-color: var(--accent); }
+    .search-thumb-btn {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #0f172a;
+      padding: 0;
+      cursor: zoom-in;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .search-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .search-thumb-zoom-badge {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #38bdf8;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .search-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
       flex-direction: column;
       gap: 3px;
     }
-    .search-result:hover { border-color: var(--accent); }
     .search-path {
       font-size: 0.74rem;
       color: var(--accent);
       font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .cat-pill {
       font-size: 0.7rem;
@@ -955,24 +1003,96 @@
       color: var(--accent-3);
     }
 
-    /* Lightbox */
+    /* Lightbox con zoom interactivo y detalles */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(2, 6, 23, 0.94);
+      background: rgba(2, 6, 23, 0.96);
       display: none;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-      cursor: zoom-out;
+      justify-content: space-between;
+      padding: 12px;
+      gap: 10px;
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
+    .lightbox-top {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+    .lightbox-stage {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+      position: relative;
+    }
+    .lightbox-stage img {
       max-width: 100%;
-      max-height: 92dvh;
+      max-height: 100%;
       border-radius: 12px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      transform-origin: center center;
+      transition: transform 0.16s ease-out;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: zoom-in;
+    }
+    .lightbox-stage img.zoomed {
+      cursor: grab;
+    }
+    .lightbox-stage img.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+    .lightbox-details {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox-details.visible { display: flex; }
+    .lightbox-det-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lightbox-det-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .lightbox-det-desc {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+      max-height: 90px;
+      overflow-y: auto;
+    }
+    .lightbox-det-path {
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     /* Toast */
@@ -1381,9 +1501,28 @@
     <div class="lp-tooltip-hint">Toca para cerrar</div>
   </div>
 
-  <!-- Visor de imagen a pantalla completa -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-label="Vista ampliada">
-    <img id="lightboxImg" alt="Foto ampliada">
+  <!-- Visor de imagen a pantalla completa con zoom y detalles -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <div class="lightbox-top">
+      <button class="icon-btn" id="btnLbZoomOut" type="button" title="Alejar" aria-label="Alejar">−</button>
+      <button class="icon-btn" id="btnLbZoomReset" type="button" title="Restablecer zoom" aria-label="Restablecer zoom" style="font-size:0.78rem; font-weight:700; width:auto; padding:0 10px;">100%</button>
+      <button class="icon-btn" id="btnLbZoomIn" type="button" title="Acercar" aria-label="Acercar">+</button>
+      <button class="icon-btn" id="btnLbClose" type="button" title="Cerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" alt="Foto ampliada">
+    </div>
+    <div class="lightbox-details" id="lightboxDetails">
+      <div class="lightbox-det-head">
+        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0;">
+          <span class="lightbox-det-title" id="lbDetTitle"></span>
+          <span class="cat-pill" id="lbDetCat" style="display:none;"></span>
+        </div>
+        <button class="btn btn-sm btn-primary" id="btnLbGoSpace" type="button" style="display:none;">Ir al espacio</button>
+      </div>
+      <div class="lightbox-det-desc" id="lbDetDesc" style="display:none;"></div>
+      <div class="lightbox-det-path" id="lbDetPath" style="display:none;"></div>
+    </div>
   </div>
 
   <!-- Toast -->
@@ -1392,7 +1531,7 @@
   <script>
     'use strict';
 
-    const APP_VERSION = '1.2.0';
+    const APP_VERSION = '1.3.0';
     const APP_DATE = '19/12/2026';
     const EXPECTED_CACHE_NAME = 'inventaria-v' + APP_VERSION;
 
@@ -1441,7 +1580,13 @@
       aiParsedItems: [],
       deferredInstallPrompt: null,
       swRegistration: null,
-      isAnimatingZoom: false
+      isAnimatingZoom: false,
+      openModalStack: [],
+      ignoreNextPopstate: false,
+      lbZoom: 1,
+      lbTx: 0,
+      lbTy: 0,
+      lbSpaceId: null
     };
 
     // === UTILIDADES ===
@@ -1482,14 +1627,114 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
-    function openModal(id) {
+    function openModal(id, replaceHistory) {
       hideLongPressTooltip();
       const m = document.getElementById(id);
-      if (m) m.classList.add('open');
+      if (!m) return;
+      const alreadyOpen = m.classList.contains('open');
+      m.classList.add('open');
+      if (!alreadyOpen) {
+        state.openModalStack = state.openModalStack.filter((x) => x !== id);
+        state.openModalStack.push(id);
+        try {
+          const payload = { kind: 'modal', modalId: id, spaceId: state.currentSpaceId };
+          if (replaceHistory) {
+            history.replaceState(payload, '');
+          } else {
+            history.pushState(payload, '');
+          }
+        } catch (_) {}
+      }
     }
-    function closeModal(id) {
+
+    function closeModal(id, silentHistory) {
       const m = document.getElementById(id);
-      if (m) m.classList.remove('open');
+      if (!m) return;
+      const wasOpen = m.classList.contains('open');
+      m.classList.remove('open');
+      state.openModalStack = state.openModalStack.filter((x) => x !== id);
+      if (wasOpen && !silentHistory) {
+        try {
+          if (history.state && history.state.kind === 'modal' && history.state.modalId === id) {
+            state.ignoreNextPopstate = true;
+            history.back();
+          }
+        } catch (_) {}
+      }
+    }
+
+    function updateLightboxTransform() {
+      const img = document.getElementById('lightboxImg');
+      const resetBtn = document.getElementById('btnLbZoomReset');
+      if (!img) return;
+      if (state.lbZoom <= 1) {
+        state.lbZoom = 1;
+        state.lbTx = 0;
+        state.lbTy = 0;
+      }
+      img.style.transform = 'translate3d(' + state.lbTx + 'px, ' + state.lbTy + 'px, 0) scale(' + state.lbZoom + ')';
+      img.classList.toggle('zoomed', state.lbZoom > 1);
+      if (resetBtn) resetBtn.textContent = Math.round(state.lbZoom * 100) + '%';
+    }
+
+    function openLightbox(src, details) {
+      if (!src) return;
+      hideLongPressTooltip();
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      const detBox = document.getElementById('lightboxDetails');
+      const titleEl = document.getElementById('lbDetTitle');
+      const catEl = document.getElementById('lbDetCat');
+      const descEl = document.getElementById('lbDetDesc');
+      const pathEl = document.getElementById('lbDetPath');
+      const goBtn = document.getElementById('btnLbGoSpace');
+
+      img.src = src;
+      state.lbZoom = 1;
+      state.lbTx = 0;
+      state.lbTy = 0;
+      state.lbSpaceId = (details && details.spaceId) ? details.spaceId : null;
+      updateLightboxTransform();
+
+      if (details && (details.title || details.description || details.path)) {
+        titleEl.textContent = details.title || '';
+        catEl.textContent = details.category || '';
+        catEl.style.display = details.category ? 'inline-block' : 'none';
+        descEl.textContent = details.description || '';
+        descEl.style.display = details.description ? 'block' : 'none';
+        pathEl.textContent = details.path ? '📍 ' + details.path : '';
+        pathEl.style.display = details.path ? 'block' : 'none';
+        goBtn.style.display = (details.showGoSpace && details.spaceId) ? 'inline-flex' : 'none';
+        detBox.classList.add('visible');
+      } else {
+        detBox.classList.remove('visible');
+      }
+
+      const wasOpen = lb.classList.contains('open');
+      lb.classList.add('open');
+      if (!wasOpen) {
+        try {
+          history.pushState({ kind: 'lightbox', spaceId: state.currentSpaceId }, '');
+        } catch (_) {}
+      }
+    }
+
+    function closeLightbox(silentHistory) {
+      const lb = document.getElementById('lightbox');
+      if (!lb) return;
+      const wasOpen = lb.classList.contains('open');
+      lb.classList.remove('open');
+      state.lbZoom = 1;
+      state.lbTx = 0;
+      state.lbTy = 0;
+      if (wasOpen && !silentHistory) {
+        try {
+          if (history.state && history.state.kind === 'lightbox') {
+            state.ignoreNextPopstate = true;
+            history.back();
+          }
+        } catch (_) {}
+      }
     }
 
     function compressImageFile(file, maxDim = 1024, quality = 0.78) {
@@ -1670,9 +1915,23 @@
     }
 
     // === SMOOTH ZOOM TRANSITION ===
-    function navigateToSpace(targetSpaceId, sourceCardEl) {
+    function navigateToSpace(targetSpaceId, sourceCardEl, options) {
+      const opts = options || {};
+      const fromPopstate = !!opts.fromPopstate;
+      const replaceHistory = !!opts.replaceHistory;
       if (state.isAnimatingZoom) return;
       hideLongPressTooltip();
+
+      if (!fromPopstate && targetSpaceId !== state.currentSpaceId) {
+        try {
+          const payload = { kind: 'space', spaceId: targetSpaceId || null };
+          if (replaceHistory) {
+            history.replaceState(payload, '');
+          } else {
+            history.pushState(payload, '');
+          }
+        } catch (_) {}
+      }
 
       if (sourceCardEl) {
         state.isAnimatingZoom = true;
@@ -2228,7 +2487,7 @@
       }
     }
 
-    function openItemModal(itemId) {
+    function openItemModal(itemId, replaceHistory) {
       state.editingItemId = itemId || null;
       const titleEl = document.getElementById('modalItemTitle');
       const nameIn = document.getElementById('itemNameInput');
@@ -2258,7 +2517,7 @@
         delBtn.style.display = 'none';
       }
       updateItemPhotoPreview();
-      openModal('modalItem');
+      openModal('modalItem', replaceHistory);
     }
 
     function saveItemFromModal() {
@@ -2552,23 +2811,43 @@
 
       let html = '';
       matchedItems.slice(0, 40).forEach((it) => {
+        const thumbHtml = it.photo
+          ? '<button class="search-thumb-btn" data-search-preview-item="' + escapeHtml(it.id) + '" type="button" title="Ver foto y detalles" aria-label="Ver foto y detalles de ' + escapeHtml(it.name) + '">' +
+              '<img src="' + it.photo + '" alt="' + escapeHtml(it.name) + '" loading="lazy">' +
+              '<span class="search-thumb-zoom-badge">🔍</span>' +
+            '</button>'
+          : '<div class="search-thumb-btn" style="cursor:pointer;" aria-hidden="true">' + categoryEmoji(it.category) + '</div>';
+
         html +=
           '<div class="search-result" data-jump-space="' + escapeHtml(it.spaceId) + '">' +
-            '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
-              '<strong>' + categoryEmoji(it.category) + ' ' + escapeHtml(it.name) + '</strong>' +
-              (it.category ? '<span class="cat-pill">' + escapeHtml(it.category) + '</span>' : '') +
+            thumbHtml +
+            '<div class="search-info">' +
+              '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+                '<strong>' + escapeHtml(it.name) + '</strong>' +
+                (it.category ? '<span class="cat-pill">' + escapeHtml(it.category) + '</span>' : '') +
+              '</div>' +
+              (it.description ? '<div style="font-size:0.8rem; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">' + escapeHtml(it.description) + '</div>' : '') +
+              '<div class="search-path">📍 ' + escapeHtml(getSpacePathText(it.spaceId)) + '</div>' +
             '</div>' +
-            (it.description ? '<div style="font-size:0.8rem; color:var(--text-muted);">' + escapeHtml(it.description) + '</div>' : '') +
-            '<div class="search-path">📍 ' + escapeHtml(getSpacePathText(it.spaceId)) + '</div>' +
           '</div>';
       });
 
       matchedSpaces.slice(0, 20).forEach((sp) => {
+        const thumbHtml = sp.photo
+          ? '<button class="search-thumb-btn" data-search-preview-space="' + escapeHtml(sp.id) + '" type="button" title="Ver foto y detalles" aria-label="Ver foto y detalles de ' + escapeHtml(sp.name) + '">' +
+              '<img src="' + sp.photo + '" alt="' + escapeHtml(sp.name) + '" loading="lazy">' +
+              '<span class="search-thumb-zoom-badge">🔍</span>' +
+            '</button>'
+          : '<div class="search-thumb-btn" style="cursor:pointer;" aria-hidden="true">🏠</div>';
+
         html +=
           '<div class="search-result" data-jump-space="' + escapeHtml(sp.id) + '">' +
-            '<strong>🏠 ' + escapeHtml(sp.name) + '</strong>' +
-            (sp.notes ? '<div style="font-size:0.8rem; color:var(--text-muted);">' + escapeHtml(sp.notes) + '</div>' : '') +
-            '<div class="search-path">Espacio · ' + escapeHtml(getSpacePathText(sp.id)) + '</div>' +
+            thumbHtml +
+            '<div class="search-info">' +
+              '<strong>' + escapeHtml(sp.name) + '</strong>' +
+              (sp.notes ? '<div style="font-size:0.8rem; color:var(--text-muted);">' + escapeHtml(sp.notes) + '</div>' : '') +
+              '<div class="search-path">Espacio · ' + escapeHtml(getSpacePathText(sp.id)) + '</div>' +
+            '</div>' +
           '</div>';
       });
 
@@ -2740,17 +3019,17 @@
       });
 
       document.getElementById('btnMenuSearch').addEventListener('click', () => {
-        closeModal('modalMenu');
+        closeModal('modalMenu', true);
         const inp = document.getElementById('globalSearchInput');
         inp.value = '';
         renderGlobalSearch('');
-        openModal('modalSearch');
+        openModal('modalSearch', true);
         setTimeout(() => inp.focus(), 80);
       });
       document.getElementById('btnMenuHelp').addEventListener('click', () => {
-        closeModal('modalMenu');
+        closeModal('modalMenu', true);
         refreshHelpSwInfo();
-        openModal('modalHelp');
+        openModal('modalHelp', true);
       });
       document.getElementById('btnInstall').addEventListener('click', () => {
         const promptEvt = state.deferredInstallPrompt;
@@ -2768,12 +3047,152 @@
       });
       document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
         backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) backdrop.classList.remove('open');
+          if (e.target === backdrop) closeModal(backdrop.id);
         });
       });
 
-      document.getElementById('lightbox').addEventListener('click', () => {
-        document.getElementById('lightbox').classList.remove('open');
+      // Controles del Lightbox (zoom, arrastre, doble toque, pellizco e Ir al espacio)
+      document.getElementById('btnLbClose').addEventListener('click', () => closeLightbox());
+      document.getElementById('btnLbZoomIn').addEventListener('click', () => {
+        state.lbZoom = Math.min(4, +(state.lbZoom + 0.6).toFixed(2));
+        updateLightboxTransform();
+      });
+      document.getElementById('btnLbZoomOut').addEventListener('click', () => {
+        state.lbZoom = Math.max(1, +(state.lbZoom - 0.6).toFixed(2));
+        updateLightboxTransform();
+      });
+      document.getElementById('btnLbZoomReset').addEventListener('click', () => {
+        state.lbZoom = 1;
+        state.lbTx = 0;
+        state.lbTy = 0;
+        updateLightboxTransform();
+      });
+      document.getElementById('btnLbGoSpace').addEventListener('click', () => {
+        const targetId = state.lbSpaceId;
+        closeLightbox(true);
+        if (document.getElementById('modalSearch').classList.contains('open')) {
+          closeModal('modalSearch', true);
+        }
+        if (targetId) {
+          navigateToSpace(targetId, null, { replaceHistory: true });
+        }
+      });
+
+      const lbStage = document.getElementById('lightboxStage');
+      const lbImgEl = document.getElementById('lightboxImg');
+      let lbDragging = false;
+      let lbDragStartX = 0;
+      let lbDragStartY = 0;
+      let lbOrigTx = 0;
+      let lbOrigTy = 0;
+      let lbMoved = false;
+      let lbLastTap = 0;
+      let lbPinchStartDist = 0;
+      let lbPinchStartZoom = 1;
+
+      lbStage.addEventListener('click', (e) => {
+        if (e.target === lbStage && state.lbZoom === 1) {
+          closeLightbox();
+        }
+      });
+
+      lbImgEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (lbMoved) { lbMoved = false; return; }
+        const now = Date.now();
+        if (now - lbLastTap < 320) {
+          state.lbZoom = state.lbZoom > 1 ? 1 : 2.3;
+          state.lbTx = 0;
+          state.lbTy = 0;
+          updateLightboxTransform();
+          lbLastTap = 0;
+        } else {
+          lbLastTap = now;
+        }
+      });
+
+      lbImgEl.addEventListener('pointerdown', (e) => {
+        if (state.lbZoom <= 1) return;
+        lbDragging = true;
+        lbMoved = false;
+        lbDragStartX = e.clientX;
+        lbDragStartY = e.clientY;
+        lbOrigTx = state.lbTx;
+        lbOrigTy = state.lbTy;
+        lbImgEl.classList.add('dragging');
+        if (lbImgEl.setPointerCapture) {
+          try { lbImgEl.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      lbImgEl.addEventListener('pointermove', (e) => {
+        if (!lbDragging) return;
+        const dx = e.clientX - lbDragStartX;
+        const dy = e.clientY - lbDragStartY;
+        if (Math.hypot(dx, dy) > 4) lbMoved = true;
+        state.lbTx = lbOrigTx + dx;
+        state.lbTy = lbOrigTy + dy;
+        updateLightboxTransform();
+      });
+      ['pointerup', 'pointercancel'].forEach((evt) => {
+        lbImgEl.addEventListener(evt, () => {
+          lbDragging = false;
+          lbImgEl.classList.remove('dragging');
+        });
+      });
+
+      lbStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          lbDragging = false;
+          lbPinchStartDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          lbPinchStartZoom = state.lbZoom;
+        }
+      }, { passive: true });
+      lbStage.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && lbPinchStartDist > 0) {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          state.lbZoom = Math.max(1, Math.min(4, +(lbPinchStartZoom * (dist / lbPinchStartDist)).toFixed(2)));
+          updateLightboxTransform();
+        }
+      }, { passive: true });
+
+      // Botón físico / gesto Atrás de Android (History API popstate)
+      window.addEventListener('popstate', (e) => {
+        if (state.ignoreNextPopstate) {
+          state.ignoreNextPopstate = false;
+          return;
+        }
+
+        // 1. Si el tooltip está abierto, cerrarlo
+        const tip = document.getElementById('lpTooltip');
+        if (tip && tip.classList.contains('open')) {
+          hideLongPressTooltip();
+        }
+
+        // 2. Si el visor de foto (lightbox) está abierto, cerrarlo primero
+        const lb = document.getElementById('lightbox');
+        if (lb && lb.classList.contains('open')) {
+          closeLightbox(true);
+          return;
+        }
+
+        // 3. Si hay algún modal abierto, cerrar el superior
+        if (state.openModalStack.length > 0) {
+          const topId = state.openModalStack[state.openModalStack.length - 1];
+          closeModal(topId, true);
+          return;
+        }
+
+        // 4. Volver a la pantalla / espacio anterior
+        const targetSpaceId = (e.state && 'spaceId' in e.state) ? e.state.spaceId : null;
+        if (targetSpaceId !== state.currentSpaceId) {
+          navigateToSpace(targetSpaceId, null, { fromPopstate: true });
+        }
       });
       document.getElementById('lpTooltip').addEventListener('click', hideLongPressTooltip);
       window.addEventListener('scroll', hideLongPressTooltip, { passive: true });
@@ -2844,8 +3263,14 @@
 
         const lbImg = e.target.closest('[data-lightbox]');
         if (lbImg && lbImg.src) {
-          document.getElementById('lightboxImg').src = lbImg.src;
-          document.getElementById('lightbox').classList.add('open');
+          const cur = getSpace(state.currentSpaceId);
+          openLightbox(lbImg.src, cur ? {
+            title: cur.name,
+            description: cur.notes || '',
+            path: getSpacePathText(cur.id),
+            spaceId: cur.id,
+            showGoSpace: false
+          } : null);
           return;
         }
 
@@ -2860,8 +3285,14 @@
         if (objCard) {
           const it = state.items.find((x) => x.id === objCard.getAttribute('data-object-card'));
           if (it && it.photo) {
-            document.getElementById('lightboxImg').src = it.photo;
-            document.getElementById('lightbox').classList.add('open');
+            openLightbox(it.photo, {
+              title: it.name,
+              category: it.category || '',
+              description: it.description || '',
+              path: getSpacePathText(it.spaceId),
+              spaceId: it.spaceId,
+              showGoSpace: false
+            });
           } else if (it) {
             showLongPressTooltip(it, objCard.getBoundingClientRect());
           }
@@ -2909,8 +3340,8 @@
       // Eventos del menú contextual de objeto
       document.getElementById('btnObjMenuEdit').addEventListener('click', () => {
         const id = state.activeMenuItemId;
-        closeModal('modalObjectMenu');
-        openItemModal(id);
+        closeModal('modalObjectMenu', true);
+        openItemModal(id, true);
       });
       document.getElementById('btnObjMenuDelete').addEventListener('click', () => {
         deleteItemById(state.activeMenuItemId);
@@ -3088,10 +3519,47 @@
         renderGlobalSearch(e.target.value);
       });
       document.getElementById('globalSearchResults').addEventListener('click', (e) => {
+        const previewItemBtn = e.target.closest('[data-search-preview-item]');
+        if (previewItemBtn) {
+          e.stopPropagation();
+          const itemId = previewItemBtn.getAttribute('data-search-preview-item');
+          const it = state.items.find((x) => x.id === itemId);
+          if (it && it.photo) {
+            openLightbox(it.photo, {
+              title: it.name,
+              category: it.category || '',
+              description: it.description || 'Sin descripción añadida.',
+              path: getSpacePathText(it.spaceId),
+              spaceId: it.spaceId,
+              showGoSpace: true
+            });
+          }
+          return;
+        }
+
+        const previewSpaceBtn = e.target.closest('[data-search-preview-space]');
+        if (previewSpaceBtn) {
+          e.stopPropagation();
+          const spaceId = previewSpaceBtn.getAttribute('data-search-preview-space');
+          const sp = getSpace(spaceId);
+          if (sp && sp.photo) {
+            openLightbox(sp.photo, {
+              title: sp.name,
+              category: 'Espacio',
+              description: sp.notes || '',
+              path: getSpacePathText(sp.id),
+              spaceId: sp.id,
+              showGoSpace: true
+            });
+          }
+          return;
+        }
+
         const row = e.target.closest('[data-jump-space]');
         if (!row) return;
-        closeModal('modalSearch');
-        navigateToSpace(row.getAttribute('data-jump-space'), null);
+        const targetId = row.getAttribute('data-jump-space');
+        closeModal('modalSearch', true);
+        navigateToSpace(targetId, null, { replaceHistory: true });
       });
 
       // Copias y opciones
@@ -3166,6 +3634,10 @@
       try {
         const raw = localStorage.getItem(SETTINGS_KEY);
         if (raw) state.settings = Object.assign(state.settings, JSON.parse(raw));
+      } catch (_) {}
+
+      try {
+        history.replaceState({ kind: 'space', spaceId: state.currentSpaceId || null }, '');
       } catch (_) {}
 
       renderView();
